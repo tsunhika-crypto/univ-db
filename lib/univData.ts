@@ -121,6 +121,52 @@ function normalizeRecord(raw: RawRecord): UnivRecord {
   };
 }
 
+/** URLがPDFファイルそのものを指しているか */
+function isPdfUrl(u: string): boolean {
+  return /\.pdf($|[?#])/i.test(u);
+}
+
+/** URLのトップ（スキーム＋ホスト）を取り出す。失敗したら空文字 */
+function originOf(u: string): string {
+  try {
+    return new URL(u).origin + "/";
+  } catch {
+    return "";
+  }
+}
+
+/**
+ * 公式リンクの補正。
+ * 調査データには「公式サイト」欄に募集要項PDFそのもののURLが入っている
+ * レコードが約1,000件あり、そのままだと「公式サイトを見る」ボタンが
+ * 募集要項PDFに飛んでしまう。PDFのURLはPDFボタン側に寄せ、公式サイト側は
+ * 同じ大学の別レコードにあるPDFでない公式ページ、なければそのURLの
+ * トップ（公式ドメインのトップページ）を指すようにする。
+ * また、url と pdf_url が同じHTMLページを指している場合は、PDFボタンが
+ * 誤解を招くので pdf_url を外す。
+ */
+function fixOfficialLinks(records: UnivRecord[]): UnivRecord[] {
+  const officialByUniv = new Map<string, string>();
+  for (const r of records) {
+    if (r.url && !isPdfUrl(r.url) && !officialByUniv.has(r.univ_name)) {
+      officialByUniv.set(r.univ_name, r.url);
+    }
+  }
+  for (const r of records) {
+    if (r.url && r.pdf_url && r.url === r.pdf_url && !isPdfUrl(r.url)) {
+      r.pdf_url = "";
+    }
+    if (isPdfUrl(r.url)) {
+      const pdfUrl = r.url;
+      if (!r.pdf_url) {
+        r.pdf_url = pdfUrl;
+      }
+      r.url = officialByUniv.get(r.univ_name) ?? originOf(pdfUrl);
+    }
+  }
+  return records;
+}
+
 /** GASの返却形式ゆれ（配列 / {records} / {data} / {rows}）を吸収して行配列にする */
 function extractRows(payload: unknown): RawRecord[] {
   if (Array.isArray(payload)) {
@@ -166,9 +212,11 @@ async function fetchAllUnivRecords(): Promise<UnivRecord[]> {
     }
     const payload: unknown = await res.json();
     const rows = extractRows(payload);
-    return rows
-      .map(normalizeRecord)
-      .filter((r) => r.univ_id !== "" && r.faculty !== "");
+    return fixOfficialLinks(
+      rows
+        .map(normalizeRecord)
+        .filter((r) => r.univ_id !== "" && r.faculty !== ""),
+    );
   } catch (error) {
     console.error("GAS fetch error:", error);
     return [];
