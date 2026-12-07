@@ -59,7 +59,7 @@ export async function generateMetadata({
     return { title: "学部が見つかりません | 全国大学・学部データベース" };
   }
   return {
-    title: `${record.univ_name} ${record.faculty} | 全国大学・学部データベース`,
+    title: `${record.univ_name} ${record.faculty}のアドミッション・ポリシー・入試特徴 | 全国大学・学部データベース`,
     description: `${record.univ_name}（${record.type}）${record.faculty}のアドミッション・ポリシー、特徴キーワード（${record.keywords.join("、")}）、入試特徴をまとめたページです。`,
   };
 }
