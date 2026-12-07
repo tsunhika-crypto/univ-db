@@ -16,6 +16,8 @@ export interface GuideDef {
   basis: string;
   /** 学部名にいずれかが含まれれば対象（未指定なら学部名では絞らない） */
   facultyKeywords?: string[];
+  /** 大学名にいずれかが含まれれば対象（未指定なら大学名では絞らない） */
+  nameKeywords?: string[];
   /** 入試特徴にいずれかが含まれれば対象（未指定なら入試特徴では絞らない） */
   examKeywords?: string[];
   /** 設置区分の絞り込み（未指定なら全区分） */
@@ -80,6 +82,70 @@ export const GUIDES: GuideDef[] = [
     basis: "入試特徴に「英検」「TEAP」「GTEC」「英語外部」「外部検定」のいずれかを含むものを抽出しています。",
     examKeywords: ["英検", "TEAP", "GTEC", "英語外部", "外部検定"],
   },
+  {
+      slug: "hogaku",
+    title: "法学部がある大学一覧",
+    description:
+        "法学部を設置する大学をまとめました。法律学科・政治学科など、学科によって学ぶ内容と入試の特徴が異なります。各学部のアドミッション・ポリシーは学部ページで確認できます。",
+basis: "学部名に「法学部」を含むものを抽出しています。",
+    facultyKeywords: ["法学部"],
+  },
+  {
+      slug: "keizai",
+    title: "経済学部がある大学一覧",
+   description:
+       "経済学部を設置する大学をまとめました。経済・経営・商学系は設置大学が多く、数学の扱いや入試科目は大学ごとに異なります。各学部の入試特徴は学部ページで確認できます。",
+basis: "学部名に「経済学部」を含むものを抽出しています。",
+   facultyKeywords: ["経済学部"],
+  },
+  {
+      slug: "bungaku",
+    title: "文学部がある大学一覧",
+    description:
+        "文学部を設置する大学をまとめました。文学部は専攻の幅が広く、大学ごとに学べる分野が大きく異なります。各学部のアドミッション・ポリシーは学部ページで確認できます。",
+basis: "学部名に「文学部」を含むものを抽出しています。",
+    facultyKeywords: ["文学部"],
+  },
+  {
+      slug: "rigaku",
+    title: "理学部がある大学一覧",
+    description:
+        "理学部を設置する大学をまとめました。数学・物理・化学・生物・地学など、基礎科学を学ぶ学部です。学科ごとに入試科目や求める学生像が異なるため、学部ページで確認してください。",
+basis: "学部名に「理学部」を含むものを抽出しています。",
+    facultyKeywords: ["理学部"],
+  },
+  {
+      slug: "nogaku",
+    title: "農学部がある大学一覧",
+    description:
+        "農学部を設置する大学をまとめました。農学・生命科学・食料・環境など幅広い分野を含み、獣医学科を置く大学もあります。各学部の入試特徴は学部ページで確認できます。",
+basis: "学部名に「農学部」を含むものを抽出しています。",
+    facultyKeywords: ["農学部"],
+  },
+  {
+      slug: "joho",
+    title: "情報系の学部がある大学一覧",
+    description:
+        "情報学部・情報科学部など、情報系の学部・学科を設置する大学をまとめました。情報系は新設が続く分野で、入試で「情報」科目や数学を重視する大学が増えています。各学部の入試特徴は学部ページで確認できます。",
+basis: "学部名に「情報」を含むものを抽出しています。",
+    facultyKeywords: ["情報"],
+  },
+  {
+      slug: "shigaku",
+    title: "歯学部がある大学一覧",
+    description:
+        "歯学部を設置する大学をまとめました。歯学部歯学科は6年制で、設置大学は限られています。各大学のアドミッション・ポリシーと入試特徴は学部ページで確認できます。",
+basis: "学部名に「歯学」を含むものを抽出しています。",
+    facultyKeywords: ["歯学"],
+  },
+  {
+      slug: "joshi",
+    title: "女子大学一覧",
+    description:
+        "女子大学をまとめました。女子大学は学部構成や教育方針に特色を持つ大学が多く、総合型選抜や学校推薦型選抜の比重が高い大学もあります。各学部のページで詳細を確認できます。",
+basis: "大学名に「女子」を含むものを抽出しています。",
+    nameKeywords: ["女子"],
+  },
 ];
 
 export function getGuide(slug: string): GuideDef | undefined {
@@ -98,6 +164,12 @@ export function recordsForGuide(
       !guide.facultyKeywords.some((k) => r.faculty.includes(k))
     ) {
       return false;
+    }
+    if (
+        guide.nameKeywords &&
+      !guide.nameKeywords.some((k) => r.univ_name.includes(k))
+  ) {
+        return false;
     }
     if (
       guide.examKeywords &&
