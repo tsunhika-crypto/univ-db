@@ -42,7 +42,7 @@ export async function generateMetadata({
     return { title: "大学が見つかりません | 全国大学・学部データベース" };
   }
   return {
-    title: `${group.univ_name}の学部一覧 | 全国大学・学部データベース`,
+    title: `${group.univ_name}の学部一覧・アドミッション・ポリシー | 全国大学・学部データベース`,
     description: `${group.univ_name}（${group.type}）の全学アドミッション・ポリシーと、全${group.faculties.length}学部の特徴キーワード・入試特徴をまとめたページです。`,
   };
 }
