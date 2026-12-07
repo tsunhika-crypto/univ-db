@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { GUIDES } from "@/lib/guides";
 import { getAllUnivRecords } from "@/lib/univData";
 
 const BASE_URL = "https://univ-db-zeta.vercel.app";
@@ -12,6 +13,16 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: "weekly",
       priority: 1,
     },
+    {
+      url: `${BASE_URL}/guide`,
+      changeFrequency: "weekly",
+      priority: 0.9,
+    },
+    ...GUIDES.map((g) => ({
+      url: `${BASE_URL}/guide/${g.slug}`,
+      changeFrequency: "monthly" as const,
+      priority: 0.7,
+    })),
   ];
 
   const seenUniv = new Set<string>();
