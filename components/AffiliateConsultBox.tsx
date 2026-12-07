@@ -1,0 +1,217 @@
+// components/AffiliateConsultBox.tsx
+// 相談型アフィリエイト導線コンポーネント
+//
+// 学部のキーワード・入試特徴・設置区分に応じて、見出しと相談メニューの
+// 切り口が変わる設計。誇張した勧誘表現は使わず、情報収集・相談の
+// トーンに統一している。
+//
+// ★ ASPリンクの差し替え方法 ★
+//   下の CONSULT_OPTIONS 配列の href を、契約したASPのアフィリエイト
+//   リンク（またはバナーURL）に書き換えるだけ。href が空文字の選択肢は
+//   表示されない。全て空ならコンポーネント自体が何も表示しない。
+
+interface AffiliateConsultBoxProps {
+  univName: string;
+  faculty: string;
+  /** 設置区分（国立 / 公立 / 私立） */
+  type: string;
+  keywords: string[];
+  examFeatures: string;
+}
+
+interface ConsultOption {
+  id: string;
+  title: string;
+  description: string;
+  /** ASPのアフィリエイトリンクに差し替える */
+  href: string;
+  badge: string;
+}
+
+// ★★★ ASPリンク設定（ここを差し替える） ★★★
+const CONSULT_OPTIONS: ConsultOption[] = [
+  {
+    id: "sogogata",
+    title: "総合型選抜の対策相談",
+    description:
+      "志望理由書・活動報告の書き方や、面接・小論文の準備の進め方を相談できます。",
+    href: "https://example.com/affiliate/sogogata", // ← ASPリンクに差し替え
+    badge: "総合型",
+  },
+  {
+    id: "shoronbun",
+    title: "小論文の添削・対策講座",
+    description:
+      "小論文の書き方を基礎から学び、添削を受けながら仕上げていく対策講座の案内です。",
+    href: "https://example.com/affiliate/shoronbun", // ← ASPリンクに差し替え
+    badge: "小論文",
+  },
+  {
+    id: "mensetsu",
+    title: "面接・口頭試問の練習",
+    description:
+      "面接での受け答えや口頭試問の対策を、練習形式で確認できます。",
+    href: "https://example.com/affiliate/mensetsu", // ← ASPリンクに差し替え
+    badge: "面接",
+  },
+  {
+    id: "suisen",
+    title: "学校推薦型の出願相談",
+    description:
+      "出願条件の確認から書類の準備まで、推薦入試の進め方を相談できます。",
+    href: "https://example.com/affiliate/suisen", // ← ASPリンクに差し替え
+    badge: "推薦",
+  },
+  {
+    id: "kyotsu",
+    title: "共通テスト対策の相談",
+    description:
+      "共通テストの得点計画や対策講座について相談できます。",
+    href: "https://example.com/affiliate/kyotsu", // ← ASPリンクに差し替え
+    badge: "共通テスト",
+  },
+  {
+    id: "shiryo",
+    title: "資料請求・入試情報の収集",
+    description:
+      "大学の資料請求やオープンキャンパス情報など、まずは情報収集から始められます。",
+    href: "https://example.com/affiliate/shiryo", // ← ASPリンクに差し替え
+    badge: "情報収集",
+  },
+];
+// ★★★ ここまで ★★★
+
+interface ConsultSignals {
+  isSogogata: boolean;
+  isShoronbun: boolean;
+  isMensetsu: boolean;
+  isKyotsu: boolean;
+  isSuisen: boolean;
+  isRigaku: boolean;
+  isKokkoritsu: boolean;
+  isShiritsu: boolean;
+}
+
+/** キーワード・入試特徴・設置区分から案内の切り口を判定する */
+function detectSignals(props: AffiliateConsultBoxProps): ConsultSignals {
+  const text = [...props.keywords, props.examFeatures, props.faculty].join(
+    " ",
+  );
+  return {
+    isSogogata: text.includes("総合型"),
+    isShoronbun: text.includes("小論文"),
+    isMensetsu: text.includes("面接") || text.includes("口頭試問"),
+    isKyotsu: text.includes("共通テスト"),
+    isSuisen: text.includes("推薦"),
+    isRigaku: /理系|理工|工学|理学|情報|数学|物理|化学|生物/.test(text),
+    isKokkoritsu: props.type === "国立" || props.type === "公立",
+    isShiritsu: props.type === "私立",
+  };
+}
+
+/** 切り口に応じて見出しを切り替える */
+function pickHeadline(signals: ConsultSignals): {
+  headline: string;
+  sub: string;
+} {
+  if (signals.isSogogata) {
+    return {
+      headline: "総合型選抜の準備、進め方を相談できます",
+      sub: "出願書類や面接・小論文の対策は早めの準備が大切です。この学部の入試特徴に合わせて、準備の進め方を相談できる窓口をまとめました。",
+    };
+  }
+  if (signals.isSuisen) {
+    return {
+      headline: "学校推薦型の出願準備を相談できます",
+      sub: "出願条件の確認や書類準備など、推薦入試ならではの進め方を相談できる窓口をまとめました。",
+    };
+  }
+  if (signals.isKyotsu) {
+    return {
+      headline: "共通テスト対策と出願の進め方を相談できます",
+      sub: "共通テストを利用する入試では、得点計画と出願先の組み立てが大切です。対策と出願の両方を相談できる窓口をまとめました。",
+    };
+  }
+  if (signals.isRigaku) {
+    return {
+      headline: "理系学部の受験対策を相談できます",
+      sub: "理系学部は科目配点や出題傾向が学部ごとに異なります。この学部に合った対策の進め方を相談できる窓口をまとめました。",
+    };
+  }
+  return {
+    headline: "受験・出願の進め方を相談できます",
+    sub: "まずは資料請求や相談で、この学部に合った準備の進め方を確認してみてください。",
+  };
+}
+
+/** 切り口に応じて相談メニューを選ぶ（最大3件、最後は資料請求） */
+function pickOptions(signals: ConsultSignals): ConsultOption[] {
+  const picked: ConsultOption[] = [];
+  const push = (id: string) => {
+    const option = CONSULT_OPTIONS.find((o) => o.id === id);
+    if (option && !picked.includes(option)) {
+      picked.push(option);
+    }
+  };
+
+  if (signals.isSogogata) push("sogogata");
+  if (signals.isShoronbun) push("shoronbun");
+  if (signals.isMensetsu) push("mensetsu");
+  if (signals.isSuisen) push("suisen");
+  if (signals.isKyotsu) push("kyotsu");
+  push("shiryo");
+
+  return picked.filter((o) => o.href.trim() !== "").slice(0, 3);
+}
+
+export default function AffiliateConsultBox(props: AffiliateConsultBoxProps) {
+  const signals = detectSignals(props);
+  const { headline, sub } = pickHeadline(signals);
+  const options = pickOptions(signals);
+
+  if (options.length === 0) {
+    return null;
+  }
+
+  return (
+    <section className="rounded-2xl border border-emerald-900/15 bg-emerald-50 p-5 sm:p-6">
+      <p className="text-[11px] font-medium tracking-wide text-emerald-900/50">
+        PR ・ 受験相談のご案内
+      </p>
+      <h2 className="mt-2 text-lg font-bold text-emerald-950">{headline}</h2>
+      <p className="mt-1 text-sm text-emerald-950/70">
+        {props.univName} {props.faculty}（{props.type}）の受験を考えている方へ
+      </p>
+      <p className="mt-2 text-sm leading-relaxed text-emerald-950/80">
+        {sub}
+      </p>
+
+      <div className="mt-4 grid gap-3 sm:grid-cols-3">
+        {options.map((option) => (
+          <a
+            key={option.id}
+            href={option.href}
+            target="_blank"
+            rel="sponsored noopener noreferrer"
+            className="group rounded-xl border border-emerald-900/10 bg-white p-4 transition hover:border-emerald-700/40 hover:shadow-sm"
+          >
+            <span className="inline-block rounded-full bg-emerald-100 px-2 py-0.5 text-[11px] font-semibold text-emerald-900">
+              {option.badge}
+            </span>
+            <span className="mt-2 block text-sm font-bold text-emerald-950 group-hover:underline">
+              {option.title}
+            </span>
+            <span className="mt-1 block text-xs leading-relaxed text-neutral-600">
+              {option.description}
+            </span>
+          </a>
+        ))}
+      </div>
+
+      <p className="mt-4 text-[11px] leading-relaxed text-emerald-950/50">
+        ※
+        各サービスの内容・料金・申込条件はリンク先の案内をご確認ください。このページのアドミッション・ポリシーや入試特徴は、各大学の公式発表に基づく情報です。
+      </p>
+    </section>
+  );
+}
