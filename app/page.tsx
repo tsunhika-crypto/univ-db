@@ -1,7 +1,9 @@
 // app/page.tsx
 // トップページ：2つの探し方（大学名検索 / 興味からのおすすめ）
 
+import Link from "next/link";
 import UnivExplorer from "@/components/UnivExplorer";
+import { GUIDES, recordsForGuide } from "@/lib/guides";
 import { getAllUnivRecords, getStats, toSearchItem } from "@/lib/univData";
 
 export const revalidate = 3600;
@@ -62,6 +64,29 @@ export default async function HomePage() {
         ) : (
           <UnivExplorer items={items} />
         )}
+      </section>
+
+      {/* 特集一覧 */}
+      <section className="mt-12">
+        <h2 className="text-lg font-bold text-emerald-950">特集から探す</h2>
+        <div className="mt-4 grid gap-3 sm:grid-cols-2">
+          {GUIDES.map((guide) => {
+            const matched = recordsForGuide(records, guide);
+            const univCount = new Set(matched.map((r) => r.univ_name)).size;
+            return (
+              <Link
+                key={guide.slug}
+                href={`/guide/${guide.slug}`}
+                className="rounded-2xl bg-white p-5 ring-1 ring-neutral-200 transition hover:ring-emerald-700"
+              >
+                <p className="font-semibold text-emerald-950">{guide.title}</p>
+                <p className="mt-2 text-xs text-neutral-500">
+                  {univCount.toLocaleString()}大学・{matched.length.toLocaleString()}学部
+                </p>
+              </Link>
+            );
+          })}
+        </div>
       </section>
 
       <p className="mt-10 text-center text-xs leading-relaxed text-neutral-400">
