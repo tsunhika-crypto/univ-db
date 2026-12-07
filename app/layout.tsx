@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   description:
     "全国の大学・学部のアドミッション・ポリシー、特徴キーワード、入試特徴をまとめたデータベース。大学名から探すことも、やりたいこと・興味からおすすめを見つけることもできます。",
   verification: {
-    google: "PEldk43tM95OfoRw_f-o5INTX_kjiMCaOiSiXz9kT9E",
+    google: "PE1dk43tM95OFoRw_f-o5INTX_kjiMCaO1SiXz9kT9E",
   },
 };
 
@@ -33,18 +33,22 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           <p className="text-center text-xs text-neutral-400">
             掲載情報は各大学の公式発表に基づきます。出願前には必ず公式サイトで最新情報をご確認ください。
           </p>
+          <p className="mt-2 text-center text-xs">
+            <a href="/guide" className="text-emerald-800 hover:underline">
+              特集から探す
+            </a>
+          </p>
         </footer>
-        {/* Google Analytics 4（測定ID: G-BD88X5RX10） */}
         <Script
-          src="https://www.googletagmanager.com/gtag/js?id=G-BD88X5RX10"
+          src="https://www.googletagmanager.com/gtag/js?id=G-0E1NTZ8D6S"
           strategy="afterInteractive"
         />
-        <Script id="ga4-init" strategy="afterInteractive">
+        <Script id="google-analytics" strategy="afterInteractive">
           {`
             window.dataLayer = window.dataLayer || [];
             function gtag(){dataLayer.push(arguments);}
             gtag('js', new Date());
-            gtag('config', 'G-BD88X5RX10');
+            gtag('config', 'G-0E1NTZ8D6S');
           `}
         </Script>
       </body>
