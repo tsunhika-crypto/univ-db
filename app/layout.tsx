@@ -2,6 +2,7 @@
 
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
+import Script from "next/script";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -33,6 +34,19 @@ export default function RootLayout({ children }: { children: ReactNode }) {
             掲載情報は各大学の公式発表に基づきます。出願前には必ず公式サイトで最新情報をご確認ください。
           </p>
         </footer>
+        {/* Google Analytics 4（測定ID: G-BD88X5RX10） */}
+        <Script
+          src="https://www.googletagmanager.com/gtag/js?id=G-BD88X5RX10"
+          strategy="afterInteractive"
+        />
+        <Script id="ga4-init" strategy="afterInteractive">
+          {`
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+            gtag('config', 'G-BD88X5RX10');
+          `}
+        </Script>
       </body>
     </html>
   );
