@@ -8,6 +8,9 @@ export const metadata: Metadata = {
   title: "全国大学・学部データベース",
   description:
     "全国の大学・学部のアドミッション・ポリシー、特徴キーワード、入試特徴をまとめたデータベース。大学名から探すことも、やりたいこと・興味からおすすめを見つけることもできます。",
+  verification: {
+    google: "PEldk43tM95OfoRw_f-o5INTX_kjiMCaOiSiXz9kT9E",
+  },
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
