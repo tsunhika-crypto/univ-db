@@ -8,7 +8,22 @@ import "./globals.css";
 export const metadata: Metadata = {
   title: "全国大学・学部データベース",
   description:
-    "全国の大学・学部のアドミッション・ポリシー、特徴キーワード、入試特徴をまとめたデータベース。大学名から探すことも、やりたいこと・興味からおすすめを見つけることもできます。",
+    "全国の大学・学部のアドミッション・ポリシー、特徴キーワード、入試特徴をまとめたデータベース。大学名から探すことも、やりたいこと・興味からおすすめを見つけることもできます。", 
+    openGraph: {
+      type: "website",
+    locale: "ja_JP",
+    siteName: "全国大学・学部データベース",
+    title: "全国大学・学部データベース",
+    description:
+        "全国の大学・学部のアドミッション・ポリシー、特徴キーワード、入試特徴をまとめたデータベース。",
+      url: "https://univ-db-zeta.vercel.app/",
+        },
+  twitter: {
+      card: "summary",
+    title: "全国大学・学部データベース",
+    description:
+        "全国の大学・学部のアドミッション・ポリシー、特徴キーワード、入試特徴をまとめたデータベース。",
+  },
   verification: {
     google: "PE1dk43tM95OFoRw_f-o5INTX_kjiMCaO1SiXz9kT9E",
   },
