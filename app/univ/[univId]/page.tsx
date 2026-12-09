@@ -101,7 +101,8 @@ export default async function UniversityPage({ params }: PageProps) {
       {/* 全学AP */}
       {first?.univ_ap && (
         <section className="mt-6 rounded-2xl bg-white p-5 ring-1 ring-neutral-200 sm:p-6">
-          <h2 className="text-base font-bold text-emerald-950">
+          <h2 className="flex items-center gap-2.5 text-base font-bold text-emerald-950">
+            <span aria-hidden className="h-5 w-1 rounded-full bg-emerald-700" />
             全学アドミッション・ポリシー
           </h2>
           <p className="mt-3 whitespace-pre-wrap text-sm leading-relaxed text-neutral-800">
@@ -112,14 +113,15 @@ export default async function UniversityPage({ params }: PageProps) {
 
       {/* 学部カード一覧 */}
       <section className="mt-8">
-        <h2 className="text-lg font-bold text-emerald-950">
+        <h2 className="flex items-center gap-2.5 text-lg font-bold text-emerald-950">
+          <span aria-hidden className="h-5 w-1 rounded-full bg-emerald-700" />
           学部一覧（{group.faculties.length}）
         </h2>
         <div className="mt-4 grid gap-4 md:grid-cols-2">
           {group.faculties.map((f) => (
             <article
               key={f.univ_id}
-              className="flex flex-col rounded-2xl bg-white p-5 ring-1 ring-neutral-200"
+              className="flex flex-col rounded-2xl bg-white p-5 ring-1 ring-neutral-200 transition hover:shadow-md hover:ring-emerald-700/40"
             >
               <h3 className="text-base font-bold text-emerald-950">
                 {f.faculty}
