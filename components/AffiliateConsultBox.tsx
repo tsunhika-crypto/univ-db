@@ -174,8 +174,8 @@ export default function AffiliateConsultBox(props: AffiliateConsultBoxProps) {
   }
 
   return (
-    <section className="rounded-2xl border border-emerald-900/15 bg-emerald-50 p-5 sm:p-6">
-      <p className="text-[11px] font-medium tracking-wide text-emerald-900/50">
+    <section className="rounded-2xl border border-emerald-900/15 bg-emerald-50 p-5 shadow-sm sm:p-6">
+      <p className="inline-block rounded-full bg-emerald-900/5 px-2.5 py-1 text-[11px] font-medium tracking-wide text-emerald-900/60 ring-1 ring-emerald-900/10">
         PR ・ 受験相談のご案内
       </p>
       <h2 className="mt-2 text-lg font-bold text-emerald-950">{headline}</h2>
