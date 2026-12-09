@@ -197,7 +197,7 @@ export default function UnivExplorer({ items }: UnivExplorerProps) {
                 {groups.slice(0, visibleGroups).map((g) => (
                   <article
                     key={g.univ_name}
-                    className="rounded-2xl bg-white p-4 ring-1 ring-neutral-200"
+                    className="rounded-2xl bg-white p-4 ring-1 ring-neutral-200 transition hover:shadow-md hover:ring-emerald-700/40"
                   >
                     <div className="flex items-start justify-between gap-2">
                       <Link
@@ -325,7 +325,7 @@ export default function UnivExplorer({ items }: UnivExplorerProps) {
                   {results.map((r) => (
                     <article
                       key={r.univ_id}
-                      className="rounded-2xl bg-white p-4 ring-1 ring-neutral-200"
+                      className="rounded-2xl bg-white p-4 ring-1 ring-neutral-200 transition hover:shadow-md hover:ring-emerald-700/40"
                     >
                       <div className="flex items-start justify-between gap-2">
                         <Link
