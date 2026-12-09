@@ -133,7 +133,8 @@ export default async function FacultyPage({ params }: PageProps) {
       {/* 学部AP */}
       {record.faculty_ap && (
         <section className="mt-8 rounded-2xl bg-white p-5 ring-1 ring-neutral-200 sm:p-6">
-          <h2 className="text-base font-bold text-emerald-950">
+          <h2 className="flex items-center gap-2.5 text-base font-bold text-emerald-950">
+            <span aria-hidden className="h-5 w-1 rounded-full bg-emerald-700" />
             学部アドミッション・ポリシー
           </h2>
           <p className="mt-3 whitespace-pre-wrap text-sm leading-relaxed text-neutral-800">
@@ -145,7 +146,8 @@ export default async function FacultyPage({ params }: PageProps) {
       {/* 全学AP */}
       {record.univ_ap && (
         <section className="mt-4 rounded-2xl bg-white p-5 ring-1 ring-neutral-200 sm:p-6">
-          <h2 className="text-base font-bold text-emerald-950">
+          <h2 className="flex items-center gap-2.5 text-base font-bold text-emerald-950">
+            <span aria-hidden className="h-5 w-1 rounded-full bg-emerald-700" />
             全学アドミッション・ポリシー
           </h2>
           <p className="mt-3 whitespace-pre-wrap text-sm leading-relaxed text-neutral-800">
@@ -157,7 +159,10 @@ export default async function FacultyPage({ params }: PageProps) {
       {/* 入試特徴 */}
       {record.exam_features && (
         <section className="mt-4 rounded-2xl bg-white p-5 ring-1 ring-neutral-200 sm:p-6">
-          <h2 className="text-base font-bold text-emerald-950">入試特徴</h2>
+                    <h2 className="flex items-center gap-2.5 text-base font-bold text-emerald-950">
+            <span aria-hidden className="h-5 w-1 rounded-full bg-emerald-700" />
+            入試特徴
+          </h2>
           <p className="mt-3 whitespace-pre-wrap text-sm leading-relaxed text-neutral-800">
             {record.exam_features}
           </p>
@@ -204,7 +209,8 @@ export default async function FacultyPage({ params }: PageProps) {
       {/* 同じ大学の他学部 */}
       {siblings.length > 0 && (
         <section className="mt-10">
-          <h2 className="text-base font-bold text-emerald-950">
+          <h2 className="flex items-center gap-2.5 text-base font-bold text-emerald-950">
+            <span aria-hidden className="h-5 w-1 rounded-full bg-emerald-700" />
             {record.univ_name}の他の学部
           </h2>
           <div className="mt-3 flex flex-wrap gap-2">
