@@ -4,7 +4,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { GUIDES, getGuide, groupByUniversity, recordsForGuide } from "@/lib/guides";
+import { GUIDES, getGuide, groupByUniversity, guideVisual, recordsForGuide } from "@/lib/guides";
 import { getAllUnivRecords } from "@/lib/univData";
 
 export const revalidate = 3600;
@@ -60,8 +60,14 @@ export default async function GuidePage({
         <span>{guide.title}</span>
       </nav>
 
-      <h1 className="mt-4 text-2xl font-bold leading-snug text-emerald-950 sm:text-3xl">
-        {guide.title}
+      <h1 className="mt-4 flex items-start gap-3 text-2xl font-bold leading-snug text-emerald-950 sm:text-3xl">
+        <span
+          aria-hidden
+          className={`mt-0.5 flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-lg font-bold text-white ${guideVisual(guide.slug).accent}`}
+        >
+          {guideVisual(guide.slug).mark}
+        </span>
+        <span>{guide.title}</span>
       </h1>
       <p className="mt-3 max-w-3xl text-sm leading-relaxed text-neutral-600">
         {guide.description}
