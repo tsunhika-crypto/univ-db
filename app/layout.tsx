@@ -1,6 +1,5 @@
 // app/layout.tsx
 
-
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import Script from "next/script";
@@ -18,13 +17,23 @@ export const metadata: Metadata = {
     description:
       "全国の大学・学部のアドミッション・ポリシー、特徴キーワード、入試特徴をまとめたデータベース。",
     url: "https://univ-db-zeta.vercel.app/",
+    images: [
+      {
+        url: "https://univ-db-zeta.vercel.app/ogp.png",
+        width: 1200,
+        height: 630,
+        alt: "全国大学・学部データベース",
+      },
+    ],
   },
   twitter: {
-    card: "summary",
+    card: "summary_large_image",
     title: "全国大学・学部データベース",
     description:
       "全国の大学・学部のアドミッション・ポリシー、特徴キーワード、入試特徴をまとめたデータベース。",
+    images: ["https://univ-db-zeta.vercel.app/ogp.png"],
   },
+  // Google Search Console の所有権確認（2026-12-07 登録）
   verification: {
     google: "PE1dk43tM95OFoRw_f-o5INTX_kjiMCaO1SiXz9kT9E",
   },
@@ -39,25 +48,44 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       <body className="min-h-screen bg-[#f6f5f1] font-sans text-neutral-900 antialiased">
         <header className="border-b border-emerald-950/10 bg-[#17332c]">
           <div className="mx-auto flex w-full max-w-5xl items-center justify-between px-4 py-3">
-            <a href="/" className="text-base font-bold text-white sm:text-lg">
+            <a href="/" className="flex items-center gap-2.5 text-base font-bold text-white sm:text-lg">
+              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-white/10 ring-1 ring-white/20">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <path d="M12 3 3 9h18L12 3Z" />
+                  <path d="M4.5 12h15" />
+                  <path d="M7.5 12v6" />
+                  <path d="M12 12v6" />
+                  <path d="M16.5 12v6" />
+                  <path d="M4 21h16" />
+                </svg>
+              </span>
               全国大学・学部データベース
             </a>
-            <span className="text-xs text-white/60">
+            <span className="hidden text-xs text-white/60 sm:block">
               アドミッション・ポリシーから探す
             </span>
           </div>
         </header>
         {children}
-        <footer className="border-t border-neutral-200 py-6">
-          <p className="text-center text-xs text-neutral-400">
-            掲載情報は各大学の公式発表に基づきます。出願前には必ず公式サイトで最新情報をご確認ください。
-          </p>
-          <p className="mt-2 text-center text-xs">
-            <a href="/guide" className="text-emerald-800 hover:underline">
-              特集から探す
-            </a>
-          </p>
+        <footer className="border-t border-neutral-200 py-8">
+          <div className="mx-auto w-full max-w-5xl px-4">
+            <p className="text-center text-sm font-bold text-emerald-950">
+              全国大学・学部データベース
+            </p>
+            <nav className="mt-3 flex items-center justify-center gap-5 text-xs">
+              <a href="/" className="text-emerald-800 hover:underline">
+                トップ
+              </a>
+              <a href="/guide" className="text-emerald-800 hover:underline">
+                特集から探す
+              </a>
+            </nav>
+            <p className="mt-4 text-center text-xs leading-relaxed text-neutral-400">
+              掲載情報は各大学の公式発表に基づきます。出願前には必ず公式サイトで最新情報をご確認ください。
+            </p>
+          </div>
         </footer>
+        {/* Google Analytics 4 */}
         <Script
           src="https://www.googletagmanager.com/gtag/js?id=G-0E1NTZ8D6S"
           strategy="afterInteractive"
