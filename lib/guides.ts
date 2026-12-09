@@ -148,6 +148,29 @@ basis: "大学名に「女子」を含むものを抽出しています。",
   },
 ];
 
+/** 特集ごとの表示用マーク（漢字1文字）とアクセント色 */
+export const GUIDE_VISUALS: Record<string, { mark: string; accent: string }> = {
+  igakubu: { mark: "医", accent: "bg-red-700" },
+  kango: { mark: "看", accent: "bg-rose-600" },
+  yakugaku: { mark: "薬", accent: "bg-violet-700" },
+  kyoiku: { mark: "教", accent: "bg-amber-600" },
+  kogaku: { mark: "工", accent: "bg-sky-700" },
+  "kokuko-sogogata": { mark: "総", accent: "bg-emerald-700" },
+  eigo: { mark: "英", accent: "bg-indigo-700" },
+  hogaku: { mark: "法", accent: "bg-slate-700" },
+  keizai: { mark: "経", accent: "bg-cyan-700" },
+  bungaku: { mark: "文", accent: "bg-yellow-700" },
+  rigaku: { mark: "理", accent: "bg-blue-700" },
+  nogaku: { mark: "農", accent: "bg-lime-700" },
+  joho: { mark: "情", accent: "bg-teal-700" },
+  shigaku: { mark: "歯", accent: "bg-stone-600" },
+  joshi: { mark: "女", accent: "bg-pink-700" },
+};
+
+export function guideVisual(slug: string): { mark: string; accent: string } {
+  return GUIDE_VISUALS[slug] ?? { mark: "特", accent: "bg-emerald-800" };
+}
+
 export function getGuide(slug: string): GuideDef | undefined {
   return GUIDES.find((g) => g.slug === slug);
 }
