@@ -3,6 +3,7 @@
 
 import type { Metadata } from "next";
 import Link from "next/link";
+import GuideCard from "@/components/GuideCard";
 import { GUIDES, recordsForGuide } from "@/lib/guides";
 import { getAllUnivRecords } from "@/lib/univData";
 
@@ -27,7 +28,13 @@ export default async function GuideIndexPage() {
         <span>特集</span>
       </nav>
 
-      <h1 className="mt-4 text-2xl font-bold text-emerald-950 sm:text-3xl">
+      <h1 className="mt-4 flex items-center gap-3 text-2xl font-bold text-emerald-950 sm:text-3xl">
+        <span
+          aria-hidden
+          className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-emerald-800 text-lg font-bold text-white"
+        >
+          特
+        </span>
         特集から探す
       </h1>
       <p className="mt-3 max-w-2xl text-sm leading-relaxed text-neutral-600">
@@ -39,16 +46,12 @@ export default async function GuideIndexPage() {
           const matched = recordsForGuide(records, guide);
           const univCount = new Set(matched.map((r) => r.univ_name)).size;
           return (
-            <Link
+            <GuideCard
               key={guide.slug}
-              href={`/guide/${guide.slug}`}
-              className="rounded-2xl bg-white p-5 ring-1 ring-neutral-200 transition hover:ring-emerald-700"
-            >
-              <p className="font-semibold text-emerald-950">{guide.title}</p>
-              <p className="mt-2 text-xs text-neutral-500">
-                {univCount.toLocaleString()}大学・{matched.length.toLocaleString()}学部
-              </p>
-            </Link>
+              guide={guide}
+              univCount={univCount}
+              facultyCount={matched.length}
+            />
           );
         })}
       </div>
