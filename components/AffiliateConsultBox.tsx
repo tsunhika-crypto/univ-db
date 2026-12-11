@@ -67,7 +67,8 @@ const CONSULT_OPTIONS: ConsultOption[] = [
     title: "共通テスト対策の相談",
     description:
       "共通テストの得点計画や対策講座について相談できます。",
-    href: "", // ← ASPリンクに差し替え
+    // A8.net スタディサプリ高校・大学受験講座（2026-12-11提携承認）
+    href: "https://px.a8.net/svt/ejp?a8mat=4BIL0K+7TM1WY+36T2+62MDE",
     badge: "共通テスト",
   },
   {
