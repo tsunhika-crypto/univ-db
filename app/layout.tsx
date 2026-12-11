@@ -85,9 +85,9 @@ export default function RootLayout({ children }: { children: ReactNode }) {
             </p>
           </div>
         </footer>
-        {/* Google Analytics 4 */}
+        {/* Google Analytics 4（測定ID G-BD88X5RX10） */}
         <Script
-          src="https://www.googletagmanager.com/gtag/js?id=G-0E1NTZ8D6S"
+          src="https://www.googletagmanager.com/gtag/js?id=G-BD88X5RX10"
           strategy="afterInteractive"
         />
         <Script id="google-analytics" strategy="afterInteractive">
@@ -95,7 +95,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
             window.dataLayer = window.dataLayer || [];
             function gtag(){dataLayer.push(arguments);}
             gtag('js', new Date());
-            gtag('config', 'G-0E1NTZ8D6S');
+            gtag('config', 'G-BD88X5RX10');
           `}
         </Script>
       </body>
