@@ -121,6 +121,70 @@ function normalizeRecord(raw: RawRecord): UnivRecord {
   };
 }
 
+/**
+ * 設置区分の補正。
+ * 調査データには公立大学の一部レコード（各大学1件ずつ、計6件）が
+ * 「国立」と誤記録されている。2026-12-13に文部科学省の国立大学一覧
+ * （85大学）と公立大学一覧（令和8年4月現在、102大学）に対して
+ * 全773大学を突き合わせて監査し、誤りは下記6大学の各1レコード
+ * のみであることを確認した。スプレッドシート側は未修正のため、
+ * 読み込み時に大学名で上書きする。
+ */
+const TYPE_OVERRIDES: Record<string, string> = {
+  大阪公立大学: "公立",
+  滋賀県立大学: "公立",
+  兵庫県立大学: "公立",
+  東京都立大学: "公立",
+  横浜市立大学: "公立",
+  京都府立大学: "公立",
+};
+
+function fixTypeOverrides(records: UnivRecord[]): UnivRecord[] {
+  for (const r of records) {
+    const override = TYPE_OVERRIDES[r.univ_name];
+    if (override) r.type = override;
+  }
+  return records;
+}
+
+/** 調査作業の内部メモ（「配信済み報告」等）を含む文・括弧書きを取り除く */
+function stripInternalNotes(text: string): string {
+  if (!text.includes("配信済み報告")) return text;
+  const withoutParens = text.replace(/（[^）]*配信済み報告[^）]*）/g, "");
+  return withoutParens
+    .split("。")
+    .filter((sentence) => !sentence.includes("配信済み報告"))
+    .join("。")
+    .trim();
+}
+
+/**
+ * 内部文言の除去。
+ * 一部レコードの全学AP等に調査作業の内部メモが混入している。
+ * 全学APは同じ大学の別レコードにある正常な本文で置き換え、
+ * 置き換え先がなければ内部メモを含む文だけを取り除く。
+ */
+function fixInternalNotes(records: UnivRecord[]): UnivRecord[] {
+  const cleanUnivApByUniv = new Map<string, string>();
+  for (const r of records) {
+    if (r.univ_ap && !r.univ_ap.includes("配信済み報告")) {
+      const existing = cleanUnivApByUniv.get(r.univ_name);
+      if (!existing || r.univ_ap.length > existing.length) {
+        cleanUnivApByUniv.set(r.univ_name, r.univ_ap);
+      }
+    }
+  }
+  for (const r of records) {
+    if (r.univ_ap.includes("配信済み報告")) {
+      r.univ_ap =
+        cleanUnivApByUniv.get(r.univ_name) ?? stripInternalNotes(r.univ_ap);
+    }
+    r.faculty_ap = stripInternalNotes(r.faculty_ap);
+    r.exam_features = stripInternalNotes(r.exam_features);
+  }
+  return records;
+}
+
 /** URLがPDFファイルそのものを指しているか */
 function isPdfUrl(u: string): boolean {
   return /\.pdf($|[?#])/i.test(u);
@@ -213,9 +277,13 @@ async function fetchAllUnivRecords(): Promise<UnivRecord[]> {
     const payload: unknown = await res.json();
     const rows = extractRows(payload);
     return fixOfficialLinks(
-      rows
-        .map(normalizeRecord)
-        .filter((r) => r.univ_id !== "" && r.faculty !== ""),
+      fixInternalNotes(
+        fixTypeOverrides(
+          rows
+            .map(normalizeRecord)
+            .filter((r) => r.univ_id !== "" && r.faculty !== ""),
+        ),
+      ),
     );
   } catch (error) {
     console.error("GAS fetch error:", error);
