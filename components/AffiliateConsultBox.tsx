@@ -10,6 +10,8 @@
 //   リンク（またはバナーURL）に書き換えるだけ。href が空文字の選択肢は
 //   表示されない。全て空ならコンポーネント自体が何も表示しない。
 
+import StudySapuriCampaign from "./StudySapuriCampaign";
+
 interface AffiliateConsultBoxProps {
   univName: string;
   faculty: string;
@@ -29,13 +31,15 @@ interface ConsultOption {
 }
 
 // ★★★ ASPリンク設定（ここを差し替える） ★★★
+// 2026-12-07: A8.net提携済みのリンクのみ実URLを設定。未提携の枠は href を
+// 空にしておくと表示されないので、審査が通った案件から順に差し替える。
 const CONSULT_OPTIONS: ConsultOption[] = [
   {
     id: "sogogata",
     title: "総合型選抜の対策相談",
     description:
       "志望理由書・活動報告の書き方や、面接・小論文の準備の進め方を相談できます。",
-    href: "", // ← ASPリンクに差し替え
+    href: "", // AGAROOT ADMISSION（A8.net）審査中。通過したら差し替え
     badge: "総合型",
   },
   {
@@ -43,7 +47,7 @@ const CONSULT_OPTIONS: ConsultOption[] = [
     title: "小論文の添削・対策講座",
     description:
       "小論文の書き方を基礎から学び、添削を受けながら仕上げていく対策講座の案内です。",
-    href: "", // ← ASPリンクに差し替え
+    href: "", // 案件待ち
     badge: "小論文",
   },
   {
@@ -51,7 +55,7 @@ const CONSULT_OPTIONS: ConsultOption[] = [
     title: "面接・口頭試問の練習",
     description:
       "面接での受け答えや口頭試問の対策を、練習形式で確認できます。",
-    href: "", // ← ASPリンクに差し替え
+    href: "", // 案件待ち
     badge: "面接",
   },
   {
@@ -59,7 +63,7 @@ const CONSULT_OPTIONS: ConsultOption[] = [
     title: "学校推薦型の出願相談",
     description:
       "出願条件の確認から書類の準備まで、推薦入試の進め方を相談できます。",
-    href: "", // ← ASPリンクに差し替え
+    href: "", // 案件待ち
     badge: "推薦",
   },
   {
@@ -76,7 +80,8 @@ const CONSULT_OPTIONS: ConsultOption[] = [
     title: "資料請求・入試情報の収集",
     description:
       "大学の資料請求やオープンキャンパス情報など、まずは情報収集から始められます。",
-    href: "https://px.a8.net/svt/ejp?a8mat=4BIL0K+88HW1E+22BU+1ZG8B6", // ← ASPリンクに差し替え
+    // A8.net イーパス「好きを仕事にできる大学特集！！資料請求」（提携中・資料請求800円）
+    href: "https://px.a8.net/svt/ejp?a8mat=4BIL0K+88HW1E+22BU+1ZG8B6",
     badge: "情報収集",
   },
 ];
@@ -208,6 +213,8 @@ export default function AffiliateConsultBox(props: AffiliateConsultBoxProps) {
           </a>
         ))}
       </div>
+
+      {options.some((o) => o.id === "kyotsu") && <StudySapuriCampaign />}
 
       <p className="mt-4 text-[11px] leading-relaxed text-emerald-950/50">
         ※
