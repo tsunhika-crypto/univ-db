@@ -76,6 +76,15 @@ const CONSULT_OPTIONS: ConsultOption[] = [
     badge: "共通テスト",
   },
   {
+    id: "benesse",
+    title: "進研ゼミ高校講座の資料請求",
+    description:
+      "高校講座の教材や受験対策の進め方について、資料で内容を確認できます。",
+    // NAINS AFFILIATE こどもちゃれんじ・進研ゼミ（2026-12-14提携承認・資料請求770円）
+    href: "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791911&pid=892775941",
+    badge: "通信教育",
+  },
+  {
     id: "shiryo",
     title: "資料請求・入試情報の収集",
     description:
@@ -165,6 +174,7 @@ function pickOptions(signals: ConsultSignals): ConsultOption[] {
   if (signals.isMensetsu) push("mensetsu");
   if (signals.isSuisen) push("suisen");
   if (signals.isKyotsu) push("kyotsu");
+  push("benesse");
   push("shiryo");
 
   return picked.filter((o) => o.href.trim() !== "").slice(0, 3);
