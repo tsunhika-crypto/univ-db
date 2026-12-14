@@ -3,10 +3,11 @@
 
 import type { Metadata } from "next";
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
 import AffiliateConsultBox from "@/components/AffiliateConsultBox";
 import {
   findFaculty,
+  findRecordById,
   getAllUnivRecords,
   getSiblingFaculties,
 } from "@/lib/univData";
@@ -71,6 +72,13 @@ export default async function FacultyPage({ params }: PageProps) {
     safeDecode(facultyId),
   );
   if (!record) {
+    // univ_id が正しく学部名だけ違うURLは、正しい学部ページへ恒久リダイレクト
+    const byId = await findRecordById(safeDecode(univId));
+    if (byId) {
+      permanentRedirect(
+        `/univ/${encodeURIComponent(byId.univ_id)}/${encodeURIComponent(byId.faculty)}`,
+      );
+    }
     notFound();
   }
 
@@ -159,7 +167,7 @@ export default async function FacultyPage({ params }: PageProps) {
       {/* 入試特徴 */}
       {record.exam_features && (
         <section className="mt-4 rounded-2xl bg-white p-5 ring-1 ring-neutral-200 sm:p-6">
-                    <h2 className="flex items-center gap-2.5 text-base font-bold text-emerald-950">
+          <h2 className="flex items-center gap-2.5 text-base font-bold text-emerald-950">
             <span aria-hidden className="h-5 w-1 rounded-full bg-emerald-700" />
             入試特徴
           </h2>

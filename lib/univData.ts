@@ -390,6 +390,14 @@ export async function findFaculty(
   );
 }
 
+/** univ_id のみから1レコードを特定する（学部名違いURLのリダイレクト用） */
+export async function findRecordById(
+  univId: string,
+): Promise<UnivRecord | null> {
+  const records = await getAllUnivRecords();
+  return records.find((r) => r.univ_id === univId) ?? null;
+}
+
 /** 同じ大学の他学部を返す */
 export async function getSiblingFaculties(
   record: UnivRecord,
