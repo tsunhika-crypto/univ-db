@@ -196,9 +196,9 @@ function pickOptions(signals: ConsultSignals): ConsultOption[] {
   if (signals.isSuisen) push("suisen");
   if (signals.isKyotsu) push("kyotsu");
   push("asiri");
+  push("shiryo");
   push("studycoach");
   push("benesse");
-  push("shiryo");
 
   return picked.filter((o) => o.href.trim() !== "").slice(0, 4);
 }
