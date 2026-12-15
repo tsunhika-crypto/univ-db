@@ -200,7 +200,7 @@ function pickOptions(signals: ConsultSignals): ConsultOption[] {
   push("benesse");
   push("shiryo");
 
-  return picked.filter((o) => o.href.trim() !== "").slice(0, 3);
+  return picked.filter((o) => o.href.trim() !== "").slice(0, 4);
 }
 
 export default function AffiliateConsultBox(props: AffiliateConsultBoxProps) {
