@@ -72,12 +72,24 @@ export default function RootLayout({ children }: { children: ReactNode }) {
             <p className="text-center text-sm font-bold text-emerald-950">
               全国大学・学部データベース
             </p>
-            <nav className="mt-3 flex items-center justify-center gap-5 text-xs">
+            <nav className="mt-3 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs">
               <a href="/" className="text-emerald-800 hover:underline">
                 トップ
               </a>
               <a href="/guide" className="text-emerald-800 hover:underline">
                 特集から探す
+              </a>
+              <a href="/column" className="text-emerald-800 hover:underline">
+                受験コラム
+              </a>
+              <a href="/about" className="text-emerald-800 hover:underline">
+                運営者情報
+              </a>
+              <a href="/privacy" className="text-emerald-800 hover:underline">
+                プライバシーポリシー
+              </a>
+              <a href="/contact" className="text-emerald-800 hover:underline">
+                お問い合わせ
               </a>
             </nav>
             <p className="mt-4 text-center text-xs leading-relaxed text-neutral-400">
