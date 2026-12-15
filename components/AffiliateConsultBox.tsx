@@ -39,9 +39,9 @@ const CONSULT_OPTIONS: ConsultOption[] = [
     title: "総合型選抜の対策相談",
     description:
       "志望理由書・活動報告の書き方や、面接・小論文の準備の進め方を相談できます。",
-    // もしも 総合型選抜専門塾AOI（2026-12-15提携承認・無料カウンセリング5,000円）
-    // AGAROOT ADMISSION（A8.net）は審査中。承認されたら単価を比べて差し替え検討
-    href: "https://af.moshimo.com/af/c/click?a_id=5988080&p_id=4099&pc_id=10375&pl_id=56117",
+    // A8.net AGAROOT ADMISSION（2026-12-15提携承認・無料受講相談12,782円）
+    // 旧リンク: もしも 総合型選抜専門塾AOI 5,000円 https://af.moshimo.com/af/c/click?a_id=5988080&p_id=4099&pc_id=10375&pl_id=56117
+    href: "https://px.a8.net/svt/ejp?a8mat=4BIL0K+86PL82+44M0+TRVYQ",
     badge: "総合型",
   },
   {
