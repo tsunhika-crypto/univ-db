@@ -109,8 +109,9 @@ const CONSULT_OPTIONS: ConsultOption[] = [
     title: "資料請求・入試情報の収集",
     description:
       "大学の資料請求やオープンキャンパス情報など、まずは情報収集から始められます。",
-    // A8.net イーパス「好きを仕事にできる大学特集！！資料請求」（提携中・資料請求800円）
-    href: "https://px.a8.net/svt/ejp?a8mat=4BIL0K+88HW1E+22BU+1ZG8B6",
+    // A8.net イーパス「なるには進学サイト」資料請求（2026-12-15提携承認・資料請求1,000円）
+    // 旧リンク: 「好きを仕事にできる大学特集！！資料請求」800円 https://px.a8.net/svt/ejp?a8mat=4BIL0K+88HW1E+22BU+1ZG8B6
+    href: "https://px.a8.net/svt/ejp?a8mat=4BIL0K+71MOHE+22BU+BWVTE",
     badge: "情報収集",
   },
 ];
