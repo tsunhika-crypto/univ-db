@@ -97,6 +97,18 @@ export default function RootLayout({ children }: { children: ReactNode }) {
             </p>
           </div>
         </footer>
+        {/* 右下に常時表示するお問い合わせボタン */}
+        <a
+          href="/contact"
+          aria-label="お問い合わせ"
+          className="fixed right-4 bottom-4 z-50 flex items-center gap-2 rounded-full bg-[#17332c] px-4 py-3 text-sm font-bold text-white shadow-lg ring-1 ring-black/10 transition hover:bg-emerald-900"
+        >
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <rect x="3" y="5" width="18" height="14" rx="2" />
+            <path d="m3 7 9 6 9-6" />
+          </svg>
+          お問い合わせ
+        </a>
         {/* Google Analytics 4（測定ID G-BD88X5RX10） */}
         <Script
           src="https://www.googletagmanager.com/gtag/js?id=G-BD88X5RX10"
