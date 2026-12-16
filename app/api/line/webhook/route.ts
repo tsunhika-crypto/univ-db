@@ -33,7 +33,6 @@ const QUICK_REPLIES = {
     { type: "action", action: { type: "message", label: "総合型の相談", text: "総合型選抜の相談" } },
     { type: "action", action: { type: "message", label: "共通テスト対策", text: "共通テスト対策の相談" } },
     { type: "action", action: { type: "message", label: "資料請求", text: "資料請求" } },
-    { type: "action", action: { type: "message", label: "チェックリスト", text: "チェックリスト" } },
     { type: "action", action: { type: "message", label: "使い方", text: "使い方" } },
   ],
 };
