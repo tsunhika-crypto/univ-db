@@ -5,6 +5,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound, permanentRedirect } from "next/navigation";
 import AffiliateConsultBox from "@/components/AffiliateConsultBox";
+import LineCta from "@/components/LineCta";
 import {
   findFaculty,
   findRecordById,
@@ -212,6 +213,9 @@ export default async function FacultyPage({ params }: PageProps) {
           keywords={record.keywords}
           examFeatures={record.exam_features}
         />
+        <div className="mt-6">
+          <LineCta univName={record.univ_name} faculty={record.faculty} />
+        </div>
       </div>
 
       {/* 同じ大学の他学部 */}

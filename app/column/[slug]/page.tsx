@@ -6,6 +6,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { COLUMNS } from "@/lib/columns";
 import { GUIDES } from "@/lib/guides";
+import LineCta from "@/components/LineCta";
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -102,6 +103,10 @@ export default async function ColumnPage({ params }: PageProps) {
           </ul>
         </section>
       )}
+
+      <div className="mt-10">
+        <LineCta />
+      </div>
 
       <section className="mt-10">
         <h2 className="text-base font-bold text-emerald-950">他の記事</h2>
