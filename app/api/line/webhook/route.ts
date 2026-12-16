@@ -27,6 +27,15 @@ function verifySignature(body: string, signature: string | null): boolean {
   return a.length === b.length && timingSafeEqual(a, b);
 }
 
+const QUICK_REPLIES = {
+  items: [
+    { type: "action", action: { type: "message", label: "総合型の相談", text: "総合型選抜の相談" } },
+    { type: "action", action: { type: "message", label: "共通テスト対策", text: "共通テスト対策の相談" } },
+    { type: "action", action: { type: "message", label: "資料請求", text: "資料請求" } },
+    { type: "action", action: { type: "message", label: "使い方", text: "使い方" } },
+  ],
+};
+
 async function reply(replyToken: string, text: string): Promise<void> {
   const token = process.env.LINE_CHANNEL_ACCESS_TOKEN;
   if (!token) return;
@@ -38,7 +47,7 @@ async function reply(replyToken: string, text: string): Promise<void> {
     },
     body: JSON.stringify({
       replyToken,
-      messages: [{ type: "text", text: text.slice(0, 4900) }],
+      messages: [{ type: "text", text: text.slice(0, 4900), quickReply: QUICK_REPLIES }],
     }),
   });
 }
@@ -58,6 +67,10 @@ function consultBlock(query: string): string {
   return `\n\n受験の進め方で迷ったら、${label}（PR）\n${SITE}/consult#${anchor}`;
 }
 
+function records0(q: string): boolean {
+  return lineIndex.some((r) => q.includes(r.name));
+}
+
 async function buildAnswer(query: string): Promise<string> {
   const q = query.trim();
   if (!q || /^(使い方|ヘルプ|help)$/i.test(q)) {
@@ -68,7 +81,13 @@ async function buildAnswer(query: string): Promise<string> {
       `サイトはこちら: ${SITE}`,
     ].join("\n");
   }
-  if (/^(相談|受験相談|塾|資料請求|対策)$/.test(q)) {
+  if (/相談|資料請求/.test(q) && !records0(q)) {
+    if (/総合型|推薦|小論文|面接|志望理由/.test(q)) {
+      return `総合型選抜・推薦入試の対策相談の窓口はこちらです（PR）。志望理由書や面接・小論文の準備の進め方を確認できます。\n${SITE}/consult#sogogata`;
+    }
+    if (/共通テスト|共テ|勉強|塾|講座|対策/.test(q)) {
+      return `共通テスト対策・学習相談の窓口はこちらです（PR）。得点計画や対策講座の内容を確認できます。\n${SITE}/consult#kyotsu`;
+    }
     return `受験相談の窓口をテーマ別にまとめています（PR）。気になるテーマから確認してみてください。\n${SITE}/consult`;
   }
   const records = lineIndex;
