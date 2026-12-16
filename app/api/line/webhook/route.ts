@@ -59,25 +59,35 @@ async function buildAnswer(query: string): Promise<string> {
     .map((r) => {
       const hay = `${r.univ_name} ${r.faculty} ${r.keywords.join(" ")} ${r.exam_features ?? ""}`;
       let score = 0;
+      let matched = 0;
       for (const t of terms) {
-        if (r.univ_name.includes(t)) score += 3;
-        else if (r.faculty.includes(t)) score += 2;
-        else if (hay.includes(t)) score += 1;
+        if (r.faculty === t) { score += 10; matched++; }
+        else if (r.univ_name === t) { score += 8; matched++; }
+        else if (r.faculty.includes(t)) { score += 5; matched++; }
+        else if (r.univ_name.includes(t)) { score += 4; matched++; }
+        else if (hay.includes(t)) { score += 1; matched++; }
       }
-      return { r, score };
+      // 全ての語に一致するものを優先（学部名まで指定されたらその学部だけに絞る）
+      if (matched === terms.length) score += 20;
+      return { r, score, matched };
     })
     .filter((x) => x.score > 0)
-    .sort((a, b) => b.score - a.score)
-    .slice(0, 5);
+    .sort((a, b) => b.score - a.score);
+  const top = scored[0];
+  const picked = (
+    top && top.matched === terms.length
+      ? scored.filter((x) => x.matched === terms.length)
+      : scored
+  ).slice(0, 5);
 
-  if (scored.length === 0) {
+  if (picked.length === 0) {
     return [
       `「${q}」に一致する大学・学部が見つかりませんでした。`,
       "大学名や学部名で送ってみてください。例）大阪公立大学 工学部",
       `サイトで探す: ${SITE}`,
     ].join("\n");
   }
-  const lines = scored.map(({ r }) => {
+  const lines = picked.map(({ r }) => {
     const url = `${SITE}/univ/${encodeURIComponent(r.univ_id)}/${encodeURIComponent(r.faculty)}`;
     return `■${r.univ_name} ${r.faculty}（${r.type}）\n${url}`;
   });
