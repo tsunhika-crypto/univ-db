@@ -16,6 +16,7 @@ interface LineEvent {
   type: string;
   replyToken?: string;
   message?: { type: string; text?: string };
+  postback?: { data: string };
 }
 
 function verifySignature(body: string, signature: string | null): boolean {
@@ -37,7 +38,11 @@ const QUICK_REPLIES = {
   ],
 };
 
-async function reply(replyToken: string, text: string): Promise<void> {
+async function reply(
+  replyToken: string,
+  text: string,
+  quickReply: unknown = QUICK_REPLIES,
+): Promise<void> {
   const token = process.env.LINE_CHANNEL_ACCESS_TOKEN;
   if (!token) return;
   await fetch("https://api.line.me/v2/bot/message/reply", {
@@ -48,11 +53,51 @@ async function reply(replyToken: string, text: string): Promise<void> {
     },
     body: JSON.stringify({
       replyToken,
-      messages: [{ type: "text", text: text.slice(0, 4900), quickReply: QUICK_REPLIES }],
+      messages: [{ type: "text", text: text.slice(0, 4900), quickReply }],
     }),
   });
 }
 
+
+
+const CHECKLIST_ITEMS = [
+  "志望校のアドミッション・ポリシーを読んだ",
+  "出願資格・評定基準を確認した",
+  "活動報告書に書ける活動を洗い出した",
+  "志望理由書の下書きを書いた（大学・学部の特色と結びつける）",
+  "小論文・面接の過去テーマを確認した",
+  "出願期間と必要書類（調査書・推薦書など）を確認した",
+  "併願校の出願スケジュールと重ならないか確認した",
+];
+
+/** チェックリストの1問分を返す。answers は "1"=できた "0"=まだ の文字列 */
+function checklistStep(answers: string): { text: string; quickReply: unknown } {
+  const idx = answers.length;
+  if (idx >= CHECKLIST_ITEMS.length) {
+    const done = [...answers].filter((a) => a === "1").length;
+    const remaining = CHECKLIST_ITEMS.filter((_, i) => answers[i] === "0");
+    const lines = [
+      `チェック完了！ ${CHECKLIST_ITEMS.length}項目中 ${done}項目できています。`,
+    ];
+    if (remaining.length > 0) {
+      lines.push("", "まだの項目はこちらです。", ...remaining.map((r) => `・${r}`));
+      lines.push("", "準備の進め方を相談したい場合は、下のボタンからどうぞ（PR）。");
+    } else {
+      lines.push("", "全項目クリアです。あとは本番に向けて仕上げていきましょう。");
+    }
+    lines.push("", "大学名・学部名を送ると、その学部の入試特徴ページをご案内します。");
+    return { text: lines.join("\n"), quickReply: QUICK_REPLIES };
+  }
+  return {
+    text: `【総合型選抜 準備チェックリスト】\n${idx + 1}/${CHECKLIST_ITEMS.length}：${CHECKLIST_ITEMS[idx]}\n\nできていますか？`,
+    quickReply: {
+      items: [
+        { type: "action", action: { type: "postback", label: "できた", data: `cl:${answers}1`, displayText: "できた" } },
+        { type: "action", action: { type: "postback", label: "まだ", data: `cl:${answers}0`, displayText: "まだ" } },
+      ],
+    },
+  };
+}
 
 /** 相談テーマに応じた誘導文（アフィリエイトリンクはサイト側の相談ページに集約） */
 function consultBlock(query: string): string {
@@ -83,21 +128,6 @@ async function buildAnswer(query: string): Promise<string> {
     ].join("\n");
   }
 
-  if (/チェックリスト|特典/.test(q)) {
-    return [
-      "【総合型選抜 準備チェックリスト】",
-      "□ 志望校のアドミッション・ポリシーを読んだ",
-      "□ 出願資格・評定基準を確認した",
-      "□ 活動報告書に書ける活動を洗い出した",
-      "□ 志望理由書の下書きを書いた（大学・学部の特色と結びつける）",
-      "□ 小論文・面接の過去テーマを確認した",
-      "□ 出願期間と必要書類（調査書・推薦書など）を確認した",
-      "□ 併願校の出願スケジュールと重ならないか確認した",
-      "",
-      "大学名・学部名を送ると、その学部の入試特徴ページをご案内します。",
-      "準備の進め方を相談したい場合は、下のボタンからどうぞ（PR）。",
-    ].join("\n");
-  }
   if (/相談|資料請求/.test(q) && !records0(q)) {
     if (/総合型|推薦|小論文|面接|志望理由/.test(q)) {
       return `総合型選抜・推薦入試の対策相談の窓口はこちらです（PR）。志望理由書や面接・小論文の準備の進め方を確認できます。\n${SITE}/consult#sogogata`;
@@ -165,6 +195,17 @@ export async function POST(req: Request) {
         ev.replyToken,
         "友だち追加ありがとうございます。大学名や学部名を送ると、全国大学・学部データベースの該当ページをご案内します。例）大阪公立大学 工学部",
       );
+    } else if (ev.type === "postback" && ev.replyToken && ev.postback?.data.startsWith("cl:")) {
+      const step = checklistStep(ev.postback.data.slice(3));
+      await reply(ev.replyToken, step.text, step.quickReply);
+    } else if (
+      ev.type === "message" &&
+      ev.message?.type === "text" &&
+      /チェックリスト|特典/.test(ev.message.text ?? "") &&
+      ev.replyToken
+    ) {
+      const step = checklistStep("");
+      await reply(ev.replyToken, step.text, step.quickReply);
     } else if (
       ev.type === "message" &&
       ev.message?.type === "text" &&
