@@ -263,9 +263,10 @@ export async function POST(req: Request) {
       /チェックリスト|特典/.test(ev.message.text ?? "") &&
       ev.replyToken
     ) {
-      await replyMessages(ev.replyToken, [
-        checklistFlex("0".repeat(CHECKLIST_ITEMS.length)),
-      ]);
+      await reply(
+        ev.replyToken,
+        `総合型選抜の準備チェックリストはこちらです。項目をタップしてチェックでき、状態は端末に保存されます。\n${SITE}/checklist`,
+      );
     } else if (
       ev.type === "message" &&
       ev.message?.type === "text" &&
