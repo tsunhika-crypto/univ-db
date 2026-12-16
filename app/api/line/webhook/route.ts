@@ -70,33 +70,91 @@ const CHECKLIST_ITEMS = [
   "併願校の出願スケジュールと重ならないか確認した",
 ];
 
-/** チェックリストの1問分を返す。answers は "1"=できた "0"=まだ の文字列 */
-function checklistStep(answers: string): { text: string; quickReply: unknown } {
-  const idx = answers.length;
-  if (idx >= CHECKLIST_ITEMS.length) {
-    const done = [...answers].filter((a) => a === "1").length;
-    const remaining = CHECKLIST_ITEMS.filter((_, i) => answers[i] === "0");
-    const lines = [
-      `チェック完了！ ${CHECKLIST_ITEMS.length}項目中 ${done}項目できています。`,
-    ];
-    if (remaining.length > 0) {
-      lines.push("", "まだの項目はこちらです。", ...remaining.map((r) => `・${r}`));
-      lines.push("", "準備の進め方を相談したい場合は、下のボタンからどうぞ（PR）。");
-    } else {
-      lines.push("", "全項目クリアです。あとは本番に向けて仕上げていきましょう。");
-    }
-    lines.push("", "大学名・学部名を送ると、その学部の入試特徴ページをご案内します。");
-    return { text: lines.join("\n"), quickReply: QUICK_REPLIES };
-  }
-  return {
-    text: `【総合型選抜 準備チェックリスト】\n${idx + 1}/${CHECKLIST_ITEMS.length}：${CHECKLIST_ITEMS[idx]}\n\nできていますか？`,
-    quickReply: {
-      items: [
-        { type: "action", action: { type: "postback", label: "できた", data: `cl:${answers}1`, displayText: "できた" } },
-        { type: "action", action: { type: "postback", label: "まだ", data: `cl:${answers}0`, displayText: "まだ" } },
+/** チェックリストをリスト型Flexメッセージで返す。state は各項目 "1"=済 "0"=未 */
+function checklistFlex(state: string): unknown {
+  const rows = CHECKLIST_ITEMS.map((item, i) => {
+    const done = state[i] === "1";
+    const next = state.slice(0, i) + (done ? "0" : "1") + state.slice(i + 1);
+    return {
+      type: "box",
+      layout: "horizontal",
+      spacing: "md",
+      paddingAll: "10px",
+      backgroundColor: done ? "#e8f7ee" : "#ffffff",
+      cornerRadius: "8px",
+      action: { type: "postback", label: item.slice(0, 20), data: `cl:${next}`, displayText: `${done ? "☐" : "☑"} ${item}` },
+      contents: [
+        { type: "text", text: done ? "☑" : "☐", size: "lg", color: done ? "#06c755" : "#999999", flex: 0 },
+        { type: "text", text: item, size: "sm", wrap: true, color: done ? "#666666" : "#222222", decoration: done ? "line-through" : "none" },
       ],
+    };
+  });
+  const doneCount = [...state].filter((c) => c === "1").length;
+  return {
+    type: "flex",
+    altText: "総合型選抜 準備チェックリスト",
+    contents: {
+      type: "bubble",
+      size: "mega",
+      header: {
+        type: "box",
+        layout: "vertical",
+        backgroundColor: "#17332c",
+        paddingAll: "16px",
+        contents: [
+          { type: "text", text: "総合型選抜 準備チェックリスト", color: "#ffffff", weight: "bold", size: "lg", wrap: true },
+          { type: "text", text: `項目をタップしてチェックできます（${doneCount}/${CHECKLIST_ITEMS.length} 完了）`, color: "#cfe3da", size: "xs", wrap: true, margin: "sm" },
+        ],
+      },
+      body: {
+        type: "box",
+        layout: "vertical",
+        spacing: "sm",
+        paddingAll: "12px",
+        contents: rows,
+      },
+      footer: {
+        type: "box",
+        layout: "vertical",
+        paddingAll: "12px",
+        contents: [
+          {
+            type: "button",
+            style: "primary",
+            color: "#06c755",
+            action: { type: "postback", label: "チェック完了", data: `cldone:${state}`, displayText: "チェック完了" },
+          },
+        ],
+      },
     },
   };
+}
+
+function checklistSummary(state: string): string {
+  const done = [...state].filter((c) => c === "1").length;
+  const remaining = CHECKLIST_ITEMS.filter((_, i) => state[i] !== "1");
+  const lines = [`チェック完了！ ${CHECKLIST_ITEMS.length}項目中 ${done}項目できています。`];
+  if (remaining.length > 0) {
+    lines.push("", "まだの項目はこちらです。", ...remaining.map((r) => `・${r}`));
+    lines.push("", "準備の進め方を相談したい場合は、下のボタンからどうぞ（PR）。");
+  } else {
+    lines.push("", "全項目クリアです。あとは本番に向けて仕上げていきましょう。");
+  }
+  lines.push("", "大学名・学部名を送ると、その学部の入試特徴ページをご案内します。");
+  return lines.join("\n");
+}
+
+async function replyMessages(replyToken: string, messages: unknown[]): Promise<void> {
+  const token = process.env.LINE_CHANNEL_ACCESS_TOKEN;
+  if (!token) return;
+  await fetch("https://api.line.me/v2/bot/message/reply", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${token}`,
+    },
+    body: JSON.stringify({ replyToken, messages }),
+  });
 }
 
 /** 相談テーマに応じた誘導文（アフィリエイトリンクはサイト側の相談ページに集約） */
@@ -195,17 +253,19 @@ export async function POST(req: Request) {
         ev.replyToken,
         "友だち追加ありがとうございます。大学名や学部名を送ると、全国大学・学部データベースの該当ページをご案内します。例）大阪公立大学 工学部",
       );
+    } else if (ev.type === "postback" && ev.replyToken && ev.postback?.data.startsWith("cldone:")) {
+      await reply(ev.replyToken, checklistSummary(ev.postback.data.slice(7)));
     } else if (ev.type === "postback" && ev.replyToken && ev.postback?.data.startsWith("cl:")) {
-      const step = checklistStep(ev.postback.data.slice(3));
-      await reply(ev.replyToken, step.text, step.quickReply);
+      await replyMessages(ev.replyToken, [checklistFlex(ev.postback.data.slice(3))]);
     } else if (
       ev.type === "message" &&
       ev.message?.type === "text" &&
       /チェックリスト|特典/.test(ev.message.text ?? "") &&
       ev.replyToken
     ) {
-      const step = checklistStep("");
-      await reply(ev.replyToken, step.text, step.quickReply);
+      await replyMessages(ev.replyToken, [
+        checklistFlex("0".repeat(CHECKLIST_ITEMS.length)),
+      ]);
     } else if (
       ev.type === "message" &&
       ev.message?.type === "text" &&
