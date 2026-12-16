@@ -5,7 +5,7 @@
 
 import { createHmac, timingSafeEqual } from "crypto";
 import { NextResponse } from "next/server";
-import { getAllUnivRecords } from "@/lib/univData";
+import lineIndex from "@/lib/lineIndex.json";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -53,18 +53,18 @@ async function buildAnswer(query: string): Promise<string> {
       `サイトはこちら: ${SITE}`,
     ].join("\n");
   }
-  const records = await getAllUnivRecords();
+  const records = lineIndex;
   const terms = q.split(/[\s　]+/).filter(Boolean);
   const scored = records
     .map((r) => {
-      const hay = `${r.univ_name} ${r.faculty} ${r.keywords.join(" ")} ${r.exam_features ?? ""}`;
+      const hay = `${r.name} ${r.faculty} ${r.kw.join(" ")}`;
       let score = 0;
       let matched = 0;
       for (const t of terms) {
         if (r.faculty === t) { score += 10; matched++; }
-        else if (r.univ_name === t) { score += 8; matched++; }
+        else if (r.name === t) { score += 8; matched++; }
         else if (r.faculty.includes(t)) { score += 5; matched++; }
-        else if (r.univ_name.includes(t)) { score += 4; matched++; }
+        else if (r.name.includes(t)) { score += 4; matched++; }
         else if (hay.includes(t)) { score += 1; }
       }
       // 全ての語に一致するものを優先（学部名まで指定されたらその学部だけに絞る）
@@ -88,8 +88,8 @@ async function buildAnswer(query: string): Promise<string> {
     ].join("\n");
   }
   const lines = picked.map(({ r }) => {
-    const url = `${SITE}/univ/${encodeURIComponent(r.univ_id)}/${encodeURIComponent(r.faculty)}`;
-    return `■${r.univ_name} ${r.faculty}（${r.type}）\n${url}`;
+    const url = `${SITE}/univ/${encodeURIComponent(r.id)}/${encodeURIComponent(r.faculty)}`;
+    return `■${r.name} ${r.faculty}（${r.type}）\n${url}`;
   });
   return [`「${q}」の検索結果です。`, ...lines].join("\n\n");
 }
