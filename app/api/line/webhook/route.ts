@@ -32,6 +32,7 @@ const QUICK_REPLIES = {
     { type: "action", action: { type: "message", label: "総合型の相談", text: "総合型選抜の相談" } },
     { type: "action", action: { type: "message", label: "共通テスト対策", text: "共通テスト対策の相談" } },
     { type: "action", action: { type: "message", label: "資料請求", text: "資料請求" } },
+    { type: "action", action: { type: "message", label: "チェックリスト", text: "チェックリスト" } },
     { type: "action", action: { type: "message", label: "使い方", text: "使い方" } },
   ],
 };
@@ -79,6 +80,22 @@ async function buildAnswer(query: string): Promise<string> {
       "例）大阪公立大学 工学部",
       "例）医学部 総合型選抜",
       `サイトはこちら: ${SITE}`,
+    ].join("\n");
+  }
+
+  if (/チェックリスト|特典/.test(q)) {
+    return [
+      "【総合型選抜 準備チェックリスト】",
+      "□ 志望校のアドミッション・ポリシーを読んだ",
+      "□ 出願資格・評定基準を確認した",
+      "□ 活動報告書に書ける活動を洗い出した",
+      "□ 志望理由書の下書きを書いた（大学・学部の特色と結びつける）",
+      "□ 小論文・面接の過去テーマを確認した",
+      "□ 出願期間と必要書類（調査書・推薦書など）を確認した",
+      "□ 併願校の出願スケジュールと重ならないか確認した",
+      "",
+      "大学名・学部名を送ると、その学部の入試特徴ページをご案内します。",
+      "準備の進め方を相談したい場合は、下のボタンからどうぞ（PR）。",
     ].join("\n");
   }
   if (/相談|資料請求/.test(q) && !records0(q)) {

@@ -3,6 +3,7 @@
 
 import Link from "next/link";
 import GuideCard from "@/components/GuideCard";
+import LineCta from "@/components/LineCta";
 import UnivExplorer from "@/components/UnivExplorer";
 import { GUIDES, recordsForGuide } from "@/lib/guides";
 import { getAllUnivRecords, getStats, toSearchItem } from "@/lib/univData";
@@ -113,6 +114,10 @@ export default async function HomePage() {
           })}
         </div>
       </section>
+
+      <div className="mt-10">
+        <LineCta />
+      </div>
 
       <p className="mt-10 text-center text-xs leading-relaxed text-neutral-400">
         掲載情報は各大学の公式サイト・募集要項に基づきます。確認日は各学部の詳細ページに表示しています。出願前には必ず大学の公式発表で最新情報をご確認ください。
