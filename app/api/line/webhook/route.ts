@@ -43,6 +43,21 @@ async function reply(replyToken: string, text: string): Promise<void> {
   });
 }
 
+
+/** 相談テーマに応じた誘導文（アフィリエイトリンクはサイト側の相談ページに集約） */
+function consultBlock(query: string): string {
+  let anchor = "shiryo";
+  let label = "資料請求・受験相談の窓口はこちら";
+  if (/総合型|推薦|小論文|面接|志望理由/.test(query)) {
+    anchor = "sogogata";
+    label = "総合型選抜・推薦入試の対策相談はこちら";
+  } else if (/共通テスト|共テ|勉強|塾|講座|対策/.test(query)) {
+    anchor = "kyotsu";
+    label = "共通テスト対策・学習相談の窓口はこちら";
+  }
+  return `\n\n受験の進め方で迷ったら、${label}（PR）\n${SITE}/consult#${anchor}`;
+}
+
 async function buildAnswer(query: string): Promise<string> {
   const q = query.trim();
   if (!q || /^(使い方|ヘルプ|help)$/i.test(q)) {
@@ -52,6 +67,9 @@ async function buildAnswer(query: string): Promise<string> {
       "例）医学部 総合型選抜",
       `サイトはこちら: ${SITE}`,
     ].join("\n");
+  }
+  if (/^(相談|受験相談|塾|資料請求|対策)$/.test(q)) {
+    return `受験相談の窓口をテーマ別にまとめています（PR）。気になるテーマから確認してみてください。\n${SITE}/consult`;
   }
   const records = lineIndex;
   const terms = q.split(/[\s　]+/).filter(Boolean);
@@ -91,7 +109,7 @@ async function buildAnswer(query: string): Promise<string> {
     const url = `${SITE}/univ/${encodeURIComponent(r.id)}/${encodeURIComponent(r.faculty)}`;
     return `■${r.name} ${r.faculty}（${r.type}）\n${url}`;
   });
-  return [`「${q}」の検索結果です。`, ...lines].join("\n\n");
+  return [`「${q}」の検索結果です。`, ...lines].join("\n\n") + consultBlock(q);
 }
 
 export async function POST(req: Request) {
