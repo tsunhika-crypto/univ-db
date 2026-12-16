@@ -65,7 +65,7 @@ async function buildAnswer(query: string): Promise<string> {
         else if (r.univ_name === t) { score += 8; matched++; }
         else if (r.faculty.includes(t)) { score += 5; matched++; }
         else if (r.univ_name.includes(t)) { score += 4; matched++; }
-        else if (hay.includes(t)) { score += 1; matched++; }
+        else if (hay.includes(t)) { score += 1; }
       }
       // 全ての語に一致するものを優先（学部名まで指定されたらその学部だけに絞る）
       if (matched === terms.length) score += 20;
