@@ -20,6 +20,7 @@ export default function ConsultPage() {
 
       <div id="sogogata" className="mt-8 scroll-mt-24">
         <AffiliateConsultBox
+          univName=""
           keywords={["総合型選抜", "小論文", "面接"]}
           examFeatures="総合型選抜 小論文 面接"
           faculty="総合型選抜"
@@ -29,6 +30,7 @@ export default function ConsultPage() {
 
       <div id="kyotsu" className="mt-8 scroll-mt-24">
         <AffiliateConsultBox
+          univName=""
           keywords={["共通テスト"]}
           examFeatures="共通テスト利用"
           faculty="共通テスト"
@@ -38,6 +40,7 @@ export default function ConsultPage() {
 
       <div id="shiryo" className="mt-8 scroll-mt-24">
         <AffiliateConsultBox
+          univName=""
           keywords={[]}
           examFeatures=""
           faculty="進路相談"
