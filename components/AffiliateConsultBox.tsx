@@ -105,6 +105,15 @@ const CONSULT_OPTIONS: ConsultOption[] = [
     badge: "通信教育",
   },
   {
+    id: "english",
+    title: "スタディサプリEnglish パーソナルコーチ",
+    description:
+      "英語の外部試験対策や大学入試に向けた英語学習について、コーチ付きプランの内容を確認できます。",
+    // NAINS AFFILIATE スタディサプリEnglish パーソナルコーチプラン（2026-12-17提携承認・申込完了1,520円）
+    href: "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791911&pid=892778901",
+    badge: "英語対策",
+  },
+  {
     id: "zkai",
     title: "Z会の通信教育の資料請求",
     description:
@@ -210,8 +219,9 @@ function pickOptions(signals: ConsultSignals): ConsultOption[] {
   push("studycoach");
   push("benesse");
   push("zkai");
+  push("english");
 
-  return picked.filter((o) => o.href.trim() !== "").slice(0, 6);
+  return picked.filter((o) => o.href.trim() !== "").slice(0, 7);
 }
 
 export default function AffiliateConsultBox(props: AffiliateConsultBoxProps) {
