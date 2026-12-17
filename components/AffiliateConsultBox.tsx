@@ -189,7 +189,8 @@ function pickHeadline(signals: ConsultSignals): {
   };
 }
 
-/** 切り口に応じて相談メニューを選ぶ（最大3件、最後は資料請求） */
+/** 切り口に応じて相談メニューを選ぶ（最大6件。総合型・共通テストの切り口でも
+ *  最後のZ会まで表示されるよう6件にしている） */
 function pickOptions(signals: ConsultSignals): ConsultOption[] {
   const picked: ConsultOption[] = [];
   const push = (id: string) => {
@@ -210,7 +211,7 @@ function pickOptions(signals: ConsultSignals): ConsultOption[] {
   push("benesse");
   push("zkai");
 
-  return picked.filter((o) => o.href.trim() !== "").slice(0, 5);
+  return picked.filter((o) => o.href.trim() !== "").slice(0, 6);
 }
 
 export default function AffiliateConsultBox(props: AffiliateConsultBoxProps) {
@@ -235,14 +236,14 @@ export default function AffiliateConsultBox(props: AffiliateConsultBoxProps) {
         {sub}
       </p>
 
-      <div className="mt-4 grid gap-3 sm:grid-cols-3">
+      <div className="mt-4 flex snap-x snap-mandatory gap-3 overflow-x-auto pb-2 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
         {options.map((option) => (
           <a
             key={option.id}
             href={option.href}
             target="_blank"
             rel="sponsored noopener noreferrer"
-            className="group rounded-xl border border-emerald-900/10 bg-white p-4 transition hover:border-emerald-700/40 hover:shadow-sm"
+            className="group w-[72%] shrink-0 snap-start rounded-xl border border-emerald-900/10 bg-white p-4 transition hover:border-emerald-700/40 hover:shadow-sm sm:w-[calc((100%-1.5rem)/3)]"
           >
             <span className="inline-block rounded-full bg-emerald-100 px-2 py-0.5 text-[11px] font-semibold text-emerald-900">
               {option.badge}
@@ -256,6 +257,10 @@ export default function AffiliateConsultBox(props: AffiliateConsultBoxProps) {
           </a>
         ))}
       </div>
+
+      <p className="mt-1 text-right text-[11px] text-emerald-950/50">
+        横にスライドできます →
+      </p>
 
       {options.some((o) => o.id === "kyotsu") && <StudySapuriCampaign />}
 
