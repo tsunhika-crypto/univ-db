@@ -105,6 +105,15 @@ const CONSULT_OPTIONS: ConsultOption[] = [
     badge: "通信教育",
   },
   {
+    id: "zkai",
+    title: "Z会の通信教育の資料請求",
+    description:
+      "難関大・医学部を目指す受験生向けの通信教育について、資料で内容を確認できます。",
+    // NAINS AFFILIATE Z会の通信教育 資料請求（2026-12-17提携承認・資料請求681円）
+    href: "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791911&pid=892778165",
+    badge: "通信教育",
+  },
+  {
     id: "shiryo",
     title: "資料請求・入試情報の収集",
     description:
@@ -199,6 +208,7 @@ function pickOptions(signals: ConsultSignals): ConsultOption[] {
   push("shiryo");
   push("studycoach");
   push("benesse");
+  push("zkai");
 
   return picked.filter((o) => o.href.trim() !== "").slice(0, 4);
 }
