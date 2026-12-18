@@ -123,6 +123,15 @@ const CONSULT_OPTIONS: ConsultOption[] = [
     badge: "通信教育",
   },
   {
+    id: "toeic",
+    title: "スタディサプリENGLISH TOEIC対策",
+    description:
+      "TOEIC対策コースの内容や、大学入学後の英語資格取得に向けた学習の進め方を確認できます。",
+    // NAINS AFFILIATE スタディサプリENGLISH TOEIC対策コース（2026-12-17提携承認・プレミアム会員登録完了1,520円）
+    href: "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791911&pid=892780131",
+    badge: "英語資格",
+  },
+  {
     id: "shiryo",
     title: "資料請求・入試情報の収集",
     description:
@@ -220,8 +229,9 @@ function pickOptions(signals: ConsultSignals): ConsultOption[] {
   push("benesse");
   push("zkai");
   push("english");
+  push("toeic");
 
-  return picked.filter((o) => o.href.trim() !== "").slice(0, 7);
+  return picked.filter((o) => o.href.trim() !== "").slice(0, 8);
 }
 
 export default function AffiliateConsultBox(props: AffiliateConsultBoxProps) {
