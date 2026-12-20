@@ -8,7 +8,7 @@ import AffiliateConsultBox from "@/components/AffiliateConsultBox";
 export const metadata: Metadata = {
   title: "受験相談のご案内",
   description:
-    "志望校が決まらない、総合型と一般で迷っている、勉強の進め方がわからない。悩み別に、次の一歩と相談窓口をまとめました。",
+    "志望校が決まらない、総合型と一般で迷っている、勉強の進め方がわからない、成績が伸びない、親と意見が合わない、お金のことが心配。悩み別に、次の一歩と相談窓口をまとめました。",
 };
 
 function WorrySection({
@@ -57,6 +57,21 @@ export default function ConsultPage() {
               志望校が決まらない／資料を取り寄せて比べたい
             </a>
           </li>
+          <li>
+            <a href="#seiseki" className="font-medium text-emerald-800 underline">
+              頑張っているのに成績が伸びない
+            </a>
+          </li>
+          <li>
+            <a href="#oya" className="font-medium text-emerald-800 underline">
+              進路のことで親と意見が合わない
+            </a>
+          </li>
+          <li>
+            <a href="#okane" className="font-medium text-emerald-800 underline">
+              学費など、お金のことが心配
+            </a>
+          </li>
         </ul>
       </nav>
 
@@ -102,6 +117,63 @@ export default function ConsultPage() {
         id="shiryo"
         worry="志望校が決まらない／資料を取り寄せて比べたい"
         advice="志望校が決まらないのは、情報が足りないだけのことが多いです。気になる大学を3〜5校に絞って資料を取り寄せ、学部案内や入試要項を見比べると、違いが見えてきます。下の窓口から資料請求できます。"
+      >
+        <p className="mb-4 text-sm">
+          <Link href="/guide" className="font-medium text-emerald-800 underline">
+            分野別の特集から、気になる大学を探す
+          </Link>
+        </p>
+        <AffiliateConsultBox
+          univName=""
+          keywords={[]}
+          examFeatures=""
+          faculty="進路相談"
+          type="私立"
+        />
+      </WorrySection>
+
+      <WorrySection
+        id="seiseki"
+        worry="頑張っているのに成績が伸びない"
+        advice="多くの場合、努力不足ではなく復習の回し方の問題です。模試やテストで間違えた問題を科目ごとに集め、間違いの理由（知識不足／計算・読み違い／時間不足）を分けて、理由ごとに次の一手を決めてみてください。新しい問題集に手を広げるより、間違えた問題を解き直して「次は取れる」状態に変える方が点数に効きます。一人で計画を立て直すのが難しければ、下の窓口も比べてみてください。"
+      >
+        <p className="mb-4 text-sm">
+          <Link href="/column/kyotsu-test-riyo" className="font-medium text-emerald-800 underline">
+            共通テスト利用入試の仕組みを読む
+          </Link>
+        </p>
+        <AffiliateConsultBox
+          univName=""
+          keywords={["共通テスト"]}
+          examFeatures="共通テスト利用"
+          faculty="共通テスト"
+          type="国立"
+        />
+      </WorrySection>
+
+      <WorrySection
+        id="oya"
+        worry="進路のことで親と意見が合わない"
+        advice="どちらも本気だからこそ、ぶつかります。「なぜその大学・学部なのか」を学びたい内容と結びつけて言葉にし、学費など親御さんが心配している点を先に調べておくと、話し合いが進みやすくなります。口頭の言い合いより、資料を一緒に見ながら話す方が冷静になれます。下の窓口から資料を取り寄せて、比べる材料にしてください。"
+      >
+        <p className="mb-4 text-sm">
+          <Link href="/guide" className="font-medium text-emerald-800 underline">
+            分野別の特集から、学びたい分野の大学を探す
+          </Link>
+        </p>
+        <AffiliateConsultBox
+          univName=""
+          keywords={[]}
+          examFeatures=""
+          faculty="進路相談"
+          type="私立"
+        />
+      </WorrySection>
+
+      <WorrySection
+        id="okane"
+        worry="学費など、お金のことが心配"
+        advice="曖昧なまま不安を抱えるより、数字を調べると見通しが立ちます。気になる大学の公式サイト・募集要項で入学金と授業料を確認し、日本学生支援機構の奨学金や大学独自の奨学金・授業料減免を調べ、一人暮らしの場合は家賃や生活費も含めて考えてみてください。金額や条件は大学・制度ごとに違うので、必ず公式発表の最新情報で確かめてください。資料を取り寄せると、学費や奨学金の案内が載っていることも多いです。"
       >
         <p className="mb-4 text-sm">
           <Link href="/guide" className="font-medium text-emerald-800 underline">
