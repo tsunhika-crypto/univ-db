@@ -6,6 +6,7 @@ import Link from "next/link";
 import { notFound, permanentRedirect } from "next/navigation";
 import AffiliateConsultBox from "@/components/AffiliateConsultBox";
 import LineCta from "@/components/LineCta";
+import { buildEasySummary } from "@/lib/easySummary";
 import {
   findFaculty,
   findRecordById,
@@ -84,6 +85,7 @@ export default async function FacultyPage({ params }: PageProps) {
   }
 
   const siblings = await getSiblingFaculties(record);
+  const summary = buildEasySummary(record);
 
   return (
     <main className="mx-auto w-full max-w-4xl px-4 pb-16">
@@ -138,6 +140,72 @@ export default async function FacultyPage({ params }: PageProps) {
           </div>
         )}
       </header>
+
+      {/* かんたん要約（既存データの整理。原文はこの下） */}
+      {(summary.aim || summary.wanted.length > 0 || summary.examPoints.length > 0) && (
+        <section className="mt-6 rounded-2xl bg-emerald-50 p-5 ring-1 ring-emerald-900/15 sm:p-6">
+          <h2 className="flex items-center gap-2.5 text-base font-bold text-emerald-950">
+            <span aria-hidden className="h-5 w-1 rounded-full bg-emerald-700" />
+            かんたん要約
+          </h2>
+          <p className="mt-1 text-xs text-neutral-500">
+            公式のアドミッション・ポリシーと入試特徴を整理した要約です。くわしくは下の原文をご覧ください。
+          </p>
+
+          {summary.aim && (
+            <div className="mt-4">
+              <h3 className="text-sm font-bold text-emerald-900">
+                この学部が目指すところ
+              </h3>
+              <p className="mt-1 text-sm leading-relaxed text-neutral-800">
+                {summary.aim}
+              </p>
+            </div>
+          )}
+
+          {summary.wanted.length > 0 && (
+            <div className="mt-4">
+              <h3 className="text-sm font-bold text-emerald-900">
+                こんな人を求めています
+              </h3>
+              <ul className="mt-1.5 space-y-1">
+                {summary.wanted.map((w) => (
+                  <li
+                    key={w}
+                    className="flex gap-2 text-sm leading-relaxed text-neutral-800"
+                  >
+                    <span aria-hidden className="mt-0.5 shrink-0 text-emerald-700">
+                      ✓
+                    </span>
+                    <span>{w}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+
+          {summary.examPoints.length > 0 && (
+            <div className="mt-4">
+              <h3 className="text-sm font-bold text-emerald-900">
+                入試のポイント
+              </h3>
+              <ul className="mt-1.5 space-y-1">
+                {summary.examPoints.map((p) => (
+                  <li
+                    key={p}
+                    className="flex gap-2 text-sm leading-relaxed text-neutral-800"
+                  >
+                    <span aria-hidden className="mt-0.5 shrink-0 text-emerald-700">
+                      ・
+                    </span>
+                    <span>{p}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+        </section>
+      )}
 
       {/* 学部AP */}
       {record.faculty_ap && (

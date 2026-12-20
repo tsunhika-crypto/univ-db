@@ -5,7 +5,7 @@
 
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { THEME_TAGS } from "@/lib/themes";
 import type { RecommendResult, UnivSearchItem } from "@/types/univ";
@@ -37,6 +37,17 @@ function detailHref(item: UnivSearchItem): string {
 
 export default function UnivExplorer({ items }: UnivExplorerProps) {
   const [mode, setMode] = useState<"name" | "interest">("name");
+
+  // トップの「興味からおすすめを探す」カード（#interest）から来たら興味モードを開く
+  useEffect(() => {
+    const applyHash = () => {
+      if (window.location.hash === "#interest") setMode("interest");
+      if (window.location.hash === "#search") setMode("name");
+    };
+    applyHash();
+    window.addEventListener("hashchange", applyHash);
+    return () => window.removeEventListener("hashchange", applyHash);
+  }, []);
 
   // (A) 大学名検索の状態
   const [query, setQuery] = useState("");
@@ -123,7 +134,7 @@ export default function UnivExplorer({ items }: UnivExplorerProps) {
     results && results.length > 0 ? Math.max(...results.map((r) => r.score)) : 0;
 
   return (
-    <div>
+    <div id="interest" className="scroll-mt-6">
       {/* モード切替タブ */}
       <div className="flex gap-2">
         <button

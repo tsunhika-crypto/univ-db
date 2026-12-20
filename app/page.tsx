@@ -1,7 +1,6 @@
 // app/page.tsx
 // トップページ：2つの探し方（大学名検索 / 興味からのおすすめ）
 
-import Link from "next/link";
 import GuideCard from "@/components/GuideCard";
 import LineCta from "@/components/LineCta";
 import UnivExplorer from "@/components/UnivExplorer";
@@ -36,22 +35,91 @@ export default async function HomePage() {
           全国大学・学部データベース
         </h1>
         <p className="relative mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-emerald-50/85 sm:text-base">
-          全国の大学・学部のアドミッション・ポリシー、特徴キーワード、入試特徴をまとめたデータベースです。大学名から探すことも、やりたいこと・興味からおすすめを見つけることもできます。
+          全国{stats.totalUniversities.toLocaleString()}大学・
+          {stats.totalRecords.toLocaleString()}
+          学部について、「どんな学生を求めているか（アドミッション・ポリシー）」と「入試の特徴」を、公式発表をもとに分かりやすくまとめたサイトです。
         </p>
-        <div className="relative mt-7 flex flex-wrap items-center justify-center gap-3">
-          <a
-            href="#search"
-            className="rounded-xl bg-white px-5 py-2.5 text-sm font-bold text-emerald-950 transition hover:bg-emerald-50"
-          >
+        <p className="relative mt-3 text-sm font-semibold text-emerald-100">
+          探し方は3つ。気になるものからどうぞ。
+        </p>
+      </section>
+
+      {/* 探し方3つ */}
+      <section className="mt-6 grid gap-3 sm:grid-cols-3">
+        <a
+          href="#search"
+          className="rounded-2xl bg-white p-5 ring-1 ring-neutral-200 transition hover:shadow-md hover:ring-emerald-700/40"
+        >
+          <p className="text-2xl" aria-hidden>
+            🔍
+          </p>
+          <h2 className="mt-2 text-base font-bold text-emerald-950">
             大学名から探す
-          </a>
-          <Link
-            href="/guide"
-            className="rounded-xl px-5 py-2.5 text-sm font-bold text-white ring-1 ring-white/40 transition hover:bg-white/10"
-          >
+          </h2>
+          <p className="mt-1 text-sm leading-relaxed text-neutral-600">
+            気になる大学や学部が決まっている人はこちら。名前やキーワードで検索できます。
+          </p>
+          <p className="mt-3 text-sm font-bold text-emerald-800">
+            検索する →
+          </p>
+        </a>
+        <a
+          href="#interest"
+          className="rounded-2xl bg-white p-5 ring-1 ring-neutral-200 transition hover:shadow-md hover:ring-emerald-700/40"
+        >
+          <p className="text-2xl" aria-hidden>
+            💡
+          </p>
+          <h2 className="mt-2 text-base font-bold text-emerald-950">
+            興味からおすすめを探す
+          </h2>
+          <p className="mt-1 text-sm leading-relaxed text-neutral-600">
+            まだ決まっていない人はこちら。興味ややりたいことを選ぶと、合いそうな学部が出てきます。
+          </p>
+          <p className="mt-3 text-sm font-bold text-emerald-800">
+            おすすめを見る →
+          </p>
+        </a>
+        <a
+          href="#guides"
+          className="rounded-2xl bg-white p-5 ring-1 ring-neutral-200 transition hover:shadow-md hover:ring-emerald-700/40"
+        >
+          <p className="text-2xl" aria-hidden>
+            📚
+          </p>
+          <h2 className="mt-2 text-base font-bold text-emerald-950">
             特集から探す
-          </Link>
-        </div>
+          </h2>
+          <p className="mt-1 text-sm leading-relaxed text-neutral-600">
+            医学部・看護・情報系など、分野ごとの一覧や、総合型選抜・英語外部試験の特集から探せます。
+          </p>
+          <p className="mt-3 text-sm font-bold text-emerald-800">
+            特集を見る →
+          </p>
+        </a>
+      </section>
+
+      {/* このサイトの使い方 */}
+      <section className="mt-6 rounded-2xl bg-emerald-50 p-5 ring-1 ring-emerald-900/10 sm:p-6">
+        <h2 className="text-base font-bold text-emerald-950">
+          学部ページの見方
+        </h2>
+        <ol className="mt-3 space-y-2 text-sm leading-relaxed text-neutral-700">
+          <li>
+            <span className="font-bold text-emerald-900">1. かんたん要約</span>
+            ：その学部が目指すところ、求める学生像、入試のポイントを短くまとめています。
+          </li>
+          <li>
+            <span className="font-bold text-emerald-900">
+              2. アドミッション・ポリシー原文
+            </span>
+            ：大学公式の文章です。志望理由書を書くときは、こちらの言葉を手がかりにしてください。
+          </li>
+          <li>
+            <span className="font-bold text-emerald-900">3. 公式リンク</span>
+            ：出願前には必ず大学公式サイトで最新情報を確認してください。
+          </li>
+        </ol>
       </section>
 
       {/* 統計 */}
@@ -94,7 +162,7 @@ export default async function HomePage() {
       </section>
 
       {/* 特集一覧 */}
-      <section className="mt-12">
+      <section id="guides" className="mt-12 scroll-mt-6">
         <h2 className="flex items-center gap-2.5 text-lg font-bold text-emerald-950">
           <span aria-hidden className="h-5 w-1 rounded-full bg-emerald-700" />
           特集から探す
