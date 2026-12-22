@@ -40,7 +40,6 @@ const CONSULT_OPTIONS: ConsultOption[] = [
     description:
       "志望理由書・活動報告の書き方や、面接・小論文の準備の進め方を相談できます。",
     // A8.net AGAROOT ADMISSION（2026-12-15提携承認・無料受講相談12,782円）
-    // 旧リンク: もしも 総合型選抜専門塾AOI 5,000円 https://af.moshimo.com/af/c/click?a_id=5988080&p_id=4099&pc_id=10375&pl_id=56117
     href: "https://px.a8.net/svt/ejp?a8mat=4BIL0K+86PL82+44M0+TRVYQ",
     badge: "総合型",
   },
@@ -76,24 +75,6 @@ const CONSULT_OPTIONS: ConsultOption[] = [
     // A8.net スタディサプリ高校・大学受験講座（2026-12-11提携承認）
     href: "https://px.a8.net/svt/ejp?a8mat=4BIL0K+7TM1WY+36T2+62MDE",
     badge: "共通テスト",
-  },
-  {
-    id: "asiri",
-    title: "医学部・難関大向け個別指導の無料相談",
-    description:
-      "医学部や難関大学を目指す受験生向けの個別指導について、無料相談で進め方を確認できます。",
-    // もしも 指導塾アシリ（2026-12-15提携承認・無料相談26,400円）
-    href: "https://af.moshimo.com/af/c/click?a_id=5988081&p_id=3520&pc_id=8487&pl_id=49734",
-    badge: "個別指導",
-  },
-  {
-    id: "studycoach",
-    title: "学習コーチング塾の問い合わせ",
-    description:
-      "勉強の進め方や計画づくりを支援する塾について、問い合わせで内容を確認できます。",
-    // もしも スタディコーチ（2026-12-15提携承認・問い合わせ5,000円／入会15,000円）
-    href: "https://af.moshimo.com/af/c/click?a_id=5988082&p_id=3243&pc_id=7650&pl_id=42307",
-    badge: "学習支援",
   },
   {
     id: "benesse",
@@ -223,9 +204,7 @@ function pickOptions(signals: ConsultSignals): ConsultOption[] {
   if (signals.isMensetsu) push("mensetsu");
   if (signals.isSuisen) push("suisen");
   if (signals.isKyotsu) push("kyotsu");
-  push("asiri");
   push("shiryo");
-  push("studycoach");
   push("benesse");
   push("zkai");
   push("english");
