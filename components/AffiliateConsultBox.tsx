@@ -98,7 +98,7 @@ const CONSULT_OPTIONS: ConsultOption[] = [
     id: "zkai",
     title: "Z会の通信教育の資料請求",
     description:
-      "難関大・医学部を目指す受験生向けの通信教育について、資料で内容を確認できます。",
+      "難関大・医学部を目指す受験生向けの通信教育について、資料で内容を確認できます。資料請求で情報誌『今どきの「大学入試」がわかる本』と学年別問題集がもらえるキャンペーン中です（新高1向け限定特典は1月31日まで）。",
     // NAINS AFFILIATE Z会の通信教育 資料請求（2026-12-17提携承認・資料請求681円）
     href: "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791911&pid=892778165",
     badge: "通信教育",
