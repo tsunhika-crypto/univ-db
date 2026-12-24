@@ -27,6 +27,7 @@ export async function generateMetadata({
   return {
     title: `${column.title} | 全国大学・学部データベース`,
     description: column.description,
+    alternates: { canonical: `https://univ-db-zeta.vercel.app/column/${column.slug}` },
   };
 }
 

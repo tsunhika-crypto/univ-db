@@ -41,9 +41,15 @@ export async function generateMetadata({
   if (!group) {
     return { title: "大学が見つかりません | 全国大学・学部データベース" };
   }
+  // univ_id は学部ごとの行IDで同じ大学ページが複数URL存在するため、
+  // サイトマップに載る先頭レコードのURLを正規URLとして canonical に指定する。
+  const canonicalId = group.faculties[0]?.univ_id ?? univId;
   return {
     title: `${group.univ_name}の学部一覧・アドミッション・ポリシー | 全国大学・学部データベース`,
     description: `${group.univ_name}（${group.type}）の全学アドミッション・ポリシーと、全${group.faculties.length}学部の特徴キーワード・入試特徴をまとめたページです。`,
+    alternates: {
+      canonical: `https://univ-db-zeta.vercel.app/univ/${encodeURIComponent(canonicalId)}`,
+    },
   };
 }
 

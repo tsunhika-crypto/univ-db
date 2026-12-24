@@ -12,6 +12,7 @@ import {
   findRecordById,
   getAllUnivRecords,
   getSiblingFaculties,
+  getUniversityById,
 } from "@/lib/univData";
 
 export const revalidate = 3600;
@@ -64,6 +65,9 @@ export async function generateMetadata({
   return {
     title: `${record.univ_name} ${record.faculty}のアドミッション・ポリシー・入試特徴 | 全国大学・学部データベース`,
     description: `${record.univ_name}（${record.type}）${record.faculty}のアドミッション・ポリシー、特徴キーワード（${record.keywords.join("、")}）、入試特徴をまとめたページです。`,
+    alternates: {
+      canonical: `https://univ-db-zeta.vercel.app/univ/${encodeURIComponent(record.univ_id)}/${encodeURIComponent(record.faculty)}`,
+    },
   };
 }
 
@@ -85,6 +89,9 @@ export default async function FacultyPage({ params }: PageProps) {
   }
 
   const siblings = await getSiblingFaculties(record);
+  // 大学ページの正規URL（サイトマップ掲載の先頭レコードID）へリンクする
+  const group = await getUniversityById(record.univ_id);
+  const canonicalUnivId = group?.faculties[0]?.univ_id ?? record.univ_id;
   const summary = buildEasySummary(record);
 
   return (
@@ -96,7 +103,7 @@ export default async function FacultyPage({ params }: PageProps) {
         </Link>
         <span className="mx-2">＞</span>
         <Link
-          href={`/univ/${encodeURIComponent(record.univ_id)}`}
+          href={`/univ/${encodeURIComponent(canonicalUnivId)}`}
           className="hover:text-emerald-900 hover:underline"
         >
           {record.univ_name}

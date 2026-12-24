@@ -9,6 +9,7 @@ export const metadata: Metadata = {
   title: "受験コラム | 全国大学・学部データベース",
   description:
     "アドミッション・ポリシーの読み方、総合型選抜と学校推薦型選抜の違い、共通テスト利用入試の仕組みなど、大学受験に関する解説記事をまとめています。",
+  alternates: { canonical: "https://univ-db-zeta.vercel.app/column" },
 };
 
 export default function ColumnIndexPage() {

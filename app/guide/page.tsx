@@ -13,6 +13,7 @@ export const metadata: Metadata = {
   title: "特集から探す",
   description:
     "医学部・看護・薬学・教育・工学部などの学部系統別一覧と、国公立の総合型選抜・英語外部試験の利用など、テーマ別に全国の大学・学部をまとめた特集一覧です。",
+  alternates: { canonical: "https://univ-db-zeta.vercel.app/guide" },
 };
 
 export default async function GuideIndexPage() {

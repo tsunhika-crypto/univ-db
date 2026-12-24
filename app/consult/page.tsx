@@ -9,6 +9,7 @@ export const metadata: Metadata = {
   title: "受験相談のご案内",
   description:
     "志望校が決まらない、総合型と一般で迷っている、勉強の進め方がわからない、成績が伸びない、親と意見が合わない、お金のことが心配。悩み別に、次の一歩と相談窓口をまとめました。",
+  alternates: { canonical: "https://univ-db-zeta.vercel.app/consult" },
 };
 
 function WorrySection({

@@ -24,6 +24,7 @@ export async function generateMetadata({
   return {
     title: guide.title,
     description: guide.description,
+    alternates: { canonical: `https://univ-db-zeta.vercel.app/guide/${guide.slug}` },
   };
 }
 

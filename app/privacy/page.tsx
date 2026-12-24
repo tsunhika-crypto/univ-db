@@ -8,6 +8,7 @@ export const metadata: Metadata = {
   title: "プライバシーポリシー | 全国大学・学部データベース",
   description:
     "全国大学・学部データベースにおける個人情報の取扱い、Cookie、Google Analytics、Google AdSense、アフィリエイトリンクについて説明します。",
+  alternates: { canonical: "https://univ-db-zeta.vercel.app/privacy" },
 };
 
 const sections: { title: string; body: string[] }[] = [

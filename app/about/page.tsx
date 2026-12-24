@@ -8,6 +8,7 @@ export const metadata: Metadata = {
   title: "運営者情報・サイトについて | 全国大学・学部データベース",
   description:
     "全国大学・学部データベースの目的、掲載データの出典、更新方針、運営者情報について説明します。",
+  alternates: { canonical: "https://univ-db-zeta.vercel.app/about" },
 };
 
 export default function AboutPage() {

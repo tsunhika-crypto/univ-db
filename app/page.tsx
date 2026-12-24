@@ -1,6 +1,7 @@
 // app/page.tsx
 // トップページ：2つの探し方（大学名検索 / 興味からのおすすめ）
 
+import type { Metadata } from "next";
 import GuideCard from "@/components/GuideCard";
 import LineCta from "@/components/LineCta";
 import UnivExplorer from "@/components/UnivExplorer";
@@ -8,6 +9,10 @@ import { GUIDES, recordsForGuide } from "@/lib/guides";
 import { getAllUnivRecords, getStats, toSearchItem } from "@/lib/univData";
 
 export const revalidate = 3600;
+
+export const metadata: Metadata = {
+  alternates: { canonical: "https://univ-db-zeta.vercel.app/" },
+};
 
 export default async function HomePage() {
   const [records, stats] = await Promise.all([

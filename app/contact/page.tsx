@@ -8,6 +8,7 @@ export const metadata: Metadata = {
   title: "お問い合わせ | 全国大学・学部データベース",
   description:
     "全国大学・学部データベースへのお問い合わせ方法について案内します。掲載内容の誤りのご指摘やご意見を受け付けています。",
+  alternates: { canonical: "https://univ-db-zeta.vercel.app/contact" },
 };
 
 export default function ContactPage() {
