@@ -122,6 +122,24 @@ const CONSULT_OPTIONS: ConsultOption[] = [
     href: "https://px.a8.net/svt/ejp?a8mat=4BIL0K+71MOHE+22BU+BWVTE",
     badge: "情報収集",
   },
+  {
+    id: "tsubota",
+    title: "坪田塾の説明会・受験相談",
+    description:
+      "大学受験に向けた学習計画や塾の指導内容について、説明会で確認できます。",
+    // A8.net 坪田塾（2026-12-24提携承認・説明会受講12,000円）
+    href: "https://px.a8.net/svt/ejp?a8mat=4BIWSE+DFFZZM+5X70+5YJRM",
+    badge: "受験相談",
+  },
+  {
+    id: "idgakuen",
+    title: "ID学園高等学校の資料請求",
+    description:
+      "通信制高校での学び方や進路について、資料で内容を確認できます。",
+    // NAINS AFFILIATE ID学園高等学校 資料請求（2026-12-24提携承認・資料請求5,500円）
+    href: "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791911&pid=892786561",
+    badge: "通信制高校",
+  },
 ];
 // ★★★ ここまで ★★★
 
@@ -188,8 +206,8 @@ function pickHeadline(signals: ConsultSignals): {
   };
 }
 
-/** 切り口に応じて相談メニューを選ぶ（最大6件。総合型・共通テストの切り口でも
- *  最後のZ会まで表示されるよう6件にしている） */
+/** 切り口に応じて相談メニューを選ぶ（最大10件。総合型・共通テストの切り口でも
+ *  坪田塾・ID学園まで全9件が表示されるよう10件にしている） */
 function pickOptions(signals: ConsultSignals): ConsultOption[] {
   const picked: ConsultOption[] = [];
   const push = (id: string) => {
@@ -205,12 +223,14 @@ function pickOptions(signals: ConsultSignals): ConsultOption[] {
   if (signals.isSuisen) push("suisen");
   if (signals.isKyotsu) push("kyotsu");
   push("shiryo");
+  push("tsubota");
   push("benesse");
   push("zkai");
   push("english");
   push("toeic");
+  push("idgakuen");
 
-  return picked.filter((o) => o.href.trim() !== "").slice(0, 8);
+  return picked.filter((o) => o.href.trim() !== "").slice(0, 10);
 }
 
 export default function AffiliateConsultBox(props: AffiliateConsultBoxProps) {
