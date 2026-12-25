@@ -76,15 +76,18 @@ const CONSULT_OPTIONS: ConsultOption[] = [
     href: "https://px.a8.net/svt/ejp?a8mat=4BIL0K+7TM1WY+36T2+62MDE",
     badge: "共通テスト",
   },
-  {
-    id: "benesse",
-    title: "進研ゼミ高校講座の資料請求",
-    description:
-      "高校講座の教材や受験対策の進め方について、資料で内容を確認できます。",
-    // NAINS AFFILIATE こどもちゃれんじ・進研ゼミ（2026-12-14提携承認・資料請求770円）
-    href: "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791911&pid=892775941",
-    badge: "通信教育",
-  },
+  // 2026-12-25 一時非表示: 進研ゼミ全サービス一時停止（再開目途なし）の
+  // お知らせのため。サービス再開の連絡が来たら、このコメントを外して
+  // pickOptions の push("benesse") も戻すこと。
+  // {
+  //   id: "benesse",
+  //   title: "進研ゼミ高校講座の資料請求",
+  //   description:
+  //     "高校講座の教材や受験対策の進め方について、資料で内容を確認できます。",
+  //   // NAINS AFFILIATE こどもちゃれんじ・進研ゼミ（2026-12-14提携承認・資料請求770円）
+  //   href: "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791911&pid=892775941",
+  //   badge: "通信教育",
+  // },
   {
     id: "english",
     title: "スタディサプリEnglish パーソナルコーチ",
@@ -207,7 +210,8 @@ function pickHeadline(signals: ConsultSignals): {
 }
 
 /** 切り口に応じて相談メニューを選ぶ（最大10件。総合型・共通テストの切り口でも
- *  坪田塾・ID学園まで全9件が表示されるよう10件にしている） */
+ *  坪田塾・ID学園まで全件が表示されるよう10件にしている。
+ *  進研ゼミ一時非表示中は全8件） */
 function pickOptions(signals: ConsultSignals): ConsultOption[] {
   const picked: ConsultOption[] = [];
   const push = (id: string) => {
@@ -224,7 +228,7 @@ function pickOptions(signals: ConsultSignals): ConsultOption[] {
   if (signals.isKyotsu) push("kyotsu");
   push("shiryo");
   push("tsubota");
-  push("benesse");
+  // push("benesse"); // 2026-12-25 進研ゼミ一時停止のため非表示（再開時に戻す）
   push("zkai");
   push("english");
   push("toeic");
