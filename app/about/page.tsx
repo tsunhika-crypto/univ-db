@@ -65,6 +65,21 @@ export default function AboutPage() {
 
       <section className="mt-10 space-y-4 text-sm leading-relaxed text-neutral-700">
         <h2 className="border-l-4 border-emerald-700 pl-3 text-lg font-bold text-emerald-950">
+          編集方針
+        </h2>
+        <p>
+          本サイトの学部ページは、各大学が公表するアドミッション・ポリシーを学部単位で整理し、特徴キーワードと入試特徴を付けて比較しやすくしたものです。冒頭の「かんたん要約」は、掲載データの再編成であり、新しい事実を加えるものではありません。原文は要約の下にそのまま掲載し、出典の公式ページへリンクしています。
+        </p>
+        <p>
+          受験コラムは、公式情報に基づく一般的な解説を目的としており、個別の大学の合否や条件を断定するものではありません。入試制度や費用に関する記述は、年度ごとに変わる可能性があるため、公式確認への案内を併記しています。特定の大学やサービスへの誘導を目的とした順位付けは行っていません。
+        </p>
+        <p>
+          掲載データの見直しは、各大学の公式発表をもとに月次で確認し、学部・学科の新設や名称変更、入試方式の変更があれば反映します。誤りのご指摘はお問い合わせページから受け付け、確認のうえ修正します。
+        </p>
+      </section>
+
+      <section className="mt-10 space-y-4 text-sm leading-relaxed text-neutral-700">
+        <h2 className="border-l-4 border-emerald-700 pl-3 text-lg font-bold text-emerald-950">
           運営者情報
         </h2>
         <dl className="overflow-hidden rounded-xl border border-neutral-200 bg-white">

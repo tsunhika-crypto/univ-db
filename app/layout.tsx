@@ -83,6 +83,9 @@ export default function RootLayout({ children }: { children: ReactNode }) {
               <a href="/column" className="text-emerald-800 hover:underline">
                 受験コラム
               </a>
+              <a href="/howto" className="text-emerald-800 hover:underline">
+                使い方ガイド
+              </a>
               <a href="/consult" className="text-emerald-800 hover:underline">
                 受験相談のご案内
               </a>
