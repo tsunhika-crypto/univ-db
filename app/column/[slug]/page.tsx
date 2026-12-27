@@ -7,6 +7,7 @@ import { notFound } from "next/navigation";
 import { COLUMNS } from "@/lib/columns";
 import { GUIDES } from "@/lib/guides";
 import LineCta from "@/components/LineCta";
+import AffiliateConsultBox from "@/components/AffiliateConsultBox";
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -45,6 +46,21 @@ export default async function ColumnPage({ params }: PageProps) {
 
   return (
     <main className="mx-auto w-full max-w-3xl px-4 pb-16">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "Article",
+            headline: column.title,
+            description: column.description,
+            inLanguage: "ja",
+            author: { "@type": "Organization", name: "全国大学・学部データベース運営事務局" },
+            publisher: { "@type": "Organization", name: "全国大学・学部データベース" },
+            mainEntityOfPage: `https://univ-db-zeta.vercel.app/column/${column.slug}`,
+          }),
+        }}
+      />
       <nav className="pt-6 text-xs text-neutral-500">
         <Link href="/" className="text-emerald-800 hover:underline">
           トップ
@@ -104,6 +120,16 @@ export default async function ColumnPage({ params }: PageProps) {
           </ul>
         </section>
       )}
+
+      <div className="mt-10">
+        <AffiliateConsultBox
+          univName=""
+          keywords={["共通テスト", "総合型選抜", "資料請求"]}
+          examFeatures="共通テスト利用 総合型選抜 資料請求"
+          faculty="受験相談"
+          type="私立"
+        />
+      </div>
 
       <div className="mt-10">
         <LineCta />
