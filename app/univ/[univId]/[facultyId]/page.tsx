@@ -15,7 +15,8 @@ import {
   getUniversityById,
 } from "@/lib/univData";
 
-export const revalidate = 3600;
+// Vercel無料枠対策: ISR再生成を止め、デプロイ時のみ更新する
+export const revalidate = false;
 
 interface PageParams {
   univId: string;

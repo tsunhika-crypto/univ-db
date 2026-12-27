@@ -268,7 +268,7 @@ let inflight: Promise<UnivRecord[]> | null = null;
 async function fetchAllUnivRecords(): Promise<UnivRecord[]> {
   try {
     const res = await fetch(GAS_URL, {
-      next: { revalidate: 3600 },
+      next: { revalidate: false },
     });
     if (!res.ok) {
       console.error(`GAS fetch failed: ${res.status}`);

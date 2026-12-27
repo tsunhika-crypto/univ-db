@@ -7,7 +7,8 @@ import { notFound } from "next/navigation";
 import { GUIDES, getGuide, groupByUniversity, guideVisual, recordsForGuide } from "@/lib/guides";
 import { getAllUnivRecords } from "@/lib/univData";
 
-export const revalidate = 3600;
+// Vercel無料枠対策: ISR再生成を止め、デプロイ時のみ更新する
+export const revalidate = false;
 
 export function generateStaticParams() {
   return GUIDES.map((g) => ({ slug: g.slug }));

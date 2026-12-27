@@ -7,7 +7,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getAllUnivIds, getUniversityById } from "@/lib/univData";
 
-export const revalidate = 3600;
+// Vercel無料枠対策: ISR再生成を止め、デプロイ時のみ更新する
+export const revalidate = false;
 
 interface PageProps {
   params: Promise<{ univId: string }>;

@@ -8,7 +8,8 @@ import UnivExplorer from "@/components/UnivExplorer";
 import { GUIDES, recordsForGuide } from "@/lib/guides";
 import { getAllUnivRecords, getStats, toSearchItem } from "@/lib/univData";
 
-export const revalidate = 3600;
+// Vercel無料枠対策: ISR再生成を止め、デプロイ時のみ更新する
+export const revalidate = false;
 
 export const metadata: Metadata = {
   alternates: { canonical: "https://univ-db-zeta.vercel.app/" },
