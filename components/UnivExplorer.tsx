@@ -7,6 +7,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
+import lineIndex from "@/lib/lineIndex.json";
 import { THEME_TAGS } from "@/lib/themes";
 import type { RecommendResult, UnivSearchItem } from "@/types/univ";
 
@@ -19,9 +20,16 @@ interface UniversityGroupView {
   faculties: UnivSearchItem[];
 }
 
-interface UnivExplorerProps {
-  items: UnivSearchItem[];
-}
+// Vercel無料枠対策: 全検索データをトップページのHTML/RSCへ埋め込まず、
+// 既存の軽量インデックスを静的クライアント資産として読み込む。
+// データ更新時はLINE用インデックスと合わせて lib/lineIndex.json を再生成する。
+const items: UnivSearchItem[] = lineIndex.map((item) => ({
+  univ_id: item.id,
+  univ_name: item.name,
+  type: item.type,
+  faculty: item.faculty,
+  keywords: item.kw,
+}));
 
 function typeBadgeClass(type: string): string {
   if (type === "国立") return "bg-sky-100 text-sky-900";
@@ -35,7 +43,7 @@ function detailHref(item: UnivSearchItem): string {
   )}`;
 }
 
-export default function UnivExplorer({ items }: UnivExplorerProps) {
+export default function UnivExplorer() {
   const [mode, setMode] = useState<"name" | "interest">("name");
 
   // トップの「興味からおすすめを探す」カード（#interest）から来たら興味モードを開く
@@ -211,7 +219,7 @@ export default function UnivExplorer({ items }: UnivExplorerProps) {
                     className="rounded-2xl bg-white p-4 ring-1 ring-neutral-200 transition hover:shadow-md hover:ring-emerald-700/40"
                   >
                     <div className="flex items-start justify-between gap-2">
-                      <Link
+                      <Link prefetch={false}
                         href={`/univ/${encodeURIComponent(g.univ_id)}`}
                         className="text-base font-bold text-emerald-950 hover:underline"
                       >
@@ -230,7 +238,7 @@ export default function UnivExplorer({ items }: UnivExplorerProps) {
                     </p>
                     <div className="mt-3 flex flex-wrap gap-1.5">
                       {g.faculties.map((f) => (
-                        <Link
+                        <Link prefetch={false}
                           key={f.univ_id}
                           href={detailHref(f)}
                           className="rounded-full bg-emerald-50 px-2.5 py-1 text-xs font-medium text-emerald-900 ring-1 ring-emerald-900/10 transition hover:bg-emerald-100"
@@ -339,7 +347,7 @@ export default function UnivExplorer({ items }: UnivExplorerProps) {
                       className="rounded-2xl bg-white p-4 ring-1 ring-neutral-200 transition hover:shadow-md hover:ring-emerald-700/40"
                     >
                       <div className="flex items-start justify-between gap-2">
-                        <Link
+                        <Link prefetch={false}
                           href={`/univ/${encodeURIComponent(
                             r.univ_id,
                           )}/${encodeURIComponent(r.faculty)}`}

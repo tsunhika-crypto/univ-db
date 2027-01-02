@@ -9,6 +9,7 @@ import { getAllUnivIds, getUniversityById } from "@/lib/univData";
 
 // Vercel無料枠対策: ISR再生成を止め、デプロイ時のみ更新する
 export const revalidate = false;
+export const dynamicParams = false;
 
 interface PageProps {
   params: Promise<{ univId: string }>;
@@ -20,6 +21,13 @@ function safeDecode(value: string): string {
   } catch {
     return value;
   }
+}
+
+function excerpt(text: string, maxLength: number): string {
+  const normalized = text.replace(/\s+/g, " ").trim();
+  return normalized.length > maxLength
+    ? `${normalized.slice(0, maxLength)}…`
+    : normalized;
 }
 
 function typeBadgeClass(type: string): string {
@@ -156,7 +164,7 @@ export default async function UniversityPage({ params }: PageProps) {
                     学部アドミッション・ポリシー
                   </p>
                   <p className="mt-1 line-clamp-4 whitespace-pre-wrap text-sm leading-relaxed text-neutral-700">
-                    {f.faculty_ap}
+                    {excerpt(f.faculty_ap, 240)}
                   </p>
                 </div>
               )}
@@ -167,13 +175,14 @@ export default async function UniversityPage({ params }: PageProps) {
                     入試特徴
                   </p>
                   <p className="mt-1 line-clamp-3 whitespace-pre-wrap text-sm leading-relaxed text-neutral-700">
-                    {f.exam_features}
+                    {excerpt(f.exam_features, 180)}
                   </p>
                 </div>
               )}
 
               <div className="mt-auto pt-4">
                 <Link
+                  prefetch={false}
                   href={`/univ/${encodeURIComponent(
                     f.univ_id,
                   )}/${encodeURIComponent(f.faculty)}`}

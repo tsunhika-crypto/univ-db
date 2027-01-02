@@ -6,7 +6,7 @@ import GuideCard from "@/components/GuideCard";
 import LineCta from "@/components/LineCta";
 import UnivExplorer from "@/components/UnivExplorer";
 import { GUIDES, recordsForGuide } from "@/lib/guides";
-import { getAllUnivRecords, getStats, toSearchItem } from "@/lib/univData";
+import { getAllUnivRecords, getStats } from "@/lib/univData";
 
 // Vercel無料枠対策: ISR再生成を止め、デプロイ時のみ更新する
 export const revalidate = false;
@@ -20,7 +20,6 @@ export default async function HomePage() {
     getAllUnivRecords(),
     getStats(),
   ]);
-  const items = records.map(toSearchItem);
 
   return (
     <main className="mx-auto w-full max-w-5xl px-4 pb-16">
@@ -163,7 +162,7 @@ export default async function HomePage() {
             データを取得できませんでした。時間をおいて再度アクセスしてください。
           </p>
         ) : (
-          <UnivExplorer items={items} />
+          <UnivExplorer />
         )}
       </section>
 

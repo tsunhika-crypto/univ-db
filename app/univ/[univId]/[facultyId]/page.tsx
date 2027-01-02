@@ -17,6 +17,7 @@ import {
 
 // Vercel無料枠対策: ISR再生成を止め、デプロイ時のみ更新する
 export const revalidate = false;
+export const dynamicParams = false;
 
 interface PageParams {
   univId: string;
@@ -304,6 +305,7 @@ export default async function FacultyPage({ params }: PageProps) {
           <div className="mt-3 flex flex-wrap gap-2">
             {siblings.map((s) => (
               <Link
+                prefetch={false}
                 key={s.univ_id}
                 href={`/univ/${encodeURIComponent(
                   s.univ_id,

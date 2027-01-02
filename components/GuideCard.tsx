@@ -18,7 +18,7 @@ export default function GuideCard({
 }: GuideCardProps) {
   const visual = guideVisual(guide.slug);
   return (
-    <Link
+    <Link prefetch={false}
       href={`/guide/${guide.slug}`}
       className="group flex items-center gap-4 rounded-2xl bg-white p-5 ring-1 ring-neutral-200 transition hover:shadow-md hover:ring-emerald-700/50"
     >

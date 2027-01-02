@@ -9,6 +9,7 @@ import { getAllUnivRecords } from "@/lib/univData";
 
 // Vercel無料枠対策: ISR再生成を止め、デプロイ時のみ更新する
 export const revalidate = false;
+export const dynamicParams = false;
 
 export function generateStaticParams() {
   return GUIDES.map((g) => ({ slug: g.slug }));
@@ -91,6 +92,7 @@ export default async function GuidePage({
                 {group.type}
               </span>
               <Link
+                prefetch={false}
                 href={`/univ/${encodeURIComponent(group.univ_id)}`}
                 className="font-semibold text-emerald-950 hover:underline"
               >
@@ -100,6 +102,7 @@ export default async function GuidePage({
             <div className="mt-3 flex flex-wrap gap-1.5">
               {group.faculties.map((r) => (
                 <Link
+                  prefetch={false}
                   key={r.univ_id}
                   href={`/univ/${encodeURIComponent(r.univ_id)}/${encodeURIComponent(r.faculty)}`}
                   className="rounded-full bg-emerald-50 px-2.5 py-1 text-xs text-emerald-900 ring-1 ring-emerald-100 transition hover:bg-emerald-100"
